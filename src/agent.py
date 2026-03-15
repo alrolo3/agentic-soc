@@ -16,7 +16,7 @@ SYSTEM_PROMPT = (
         "Then produce a final Markdown report with an executive summary and per-host sections."
     )
 
-HUMAN_PROMPT = "Proceed with analisys of latest 24h alerts with severity grater than 1"
+HUMAN_PROMPT = "Proceed with analysis of latest 24h alerts with severity greater than 1"
 
 # Cambia el proveedor/modelo a lo que uses tú
 model = ChatOpenAI(
