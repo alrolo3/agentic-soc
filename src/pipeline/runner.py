@@ -25,10 +25,10 @@ from src.models.investigation import HostPlan, HostInvestigation, PlannerHostCon
 from src.tools.alert_tools import get_latest_24h_alerts_wazuh
 from src.tools.connections import get_wazuh_connection
 from src.wazuh.api import WazuhAPISyscollector
-from src.agents.planner import planner_agent
-from src.agents.investigator import investigator_agent
-from src.agents.reporter import reporter_agent
-from src.agents.hooks import DebugRunHooks, ReporterHooks
+from src.soc_agents.planner import planner_agent
+from src.soc_agents.investigator import investigator_agent
+from src.soc_agents.reporter import reporter_agent
+from src.soc_agents.hooks import DebugRunHooks, ReporterHooks
 
 # Attach reporter hooks on import so they are always active.
 reporter_agent.hooks = ReporterHooks()

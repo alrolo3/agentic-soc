@@ -1,0 +1,744 @@
+
+  "facts": [
+    {
+      "fact_id": "fact-ssh-auth-success-admin-100.98.239.60-2026-03-14-2026-03-16",
+      "category": "authentication",
+      "title": "Repeated SSH authentication successes for user 'admin' from 100.98.239.60 to wazuh hosts",
+      "summary": "Multiple alerts show successful SSH authentications for user 'admin' from source IP 100.98.239.60 against wazuh-manager, wazuh-dashboard, and wazuh-indexer across 2026-03-14 to 2026-03-16.",
+      "related_alert_ids": [
+        "1773525699.11835",
+        "1773498365.9167",
+        "1773491439.7342",
+        "1773487463.778",
+        "1773551742.6007",
+        "1773622714.509894",
+        "1773622715.510798",
+        "1773644332.544943",
+        "1773644332.545853",
+        "1773644332.546320",
+        "1773677394.640584",
+        "1773677394.639674",
+        "1773677394.641045"
+      ],
+      "hosts": [
+        "wazuh-manager",
+        "wazuh-dashboard",
+        "wazuh-indexer"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T23:01:39.800+0100",
+      "time_end": "2026-03-16T17:09:54.351+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be legitimate administrative SSH access from a known management IP/VPN endpoint."
+    },
+    {
+      "fact_id": "fact-pam-session-opened-admin-wazuh-hosts-2026-03-14-2026-03-16",
+      "category": "session",
+      "title": "PAM login sessions opened for user 'admin' on wazuh hosts",
+      "summary": "PAM alerts indicate login sessions opened for user 'admin' on wazuh-manager, wazuh-dashboard, and wazuh-indexer, temporally aligned with SSH authentication success events on those hosts.",
+      "related_alert_ids": [
+        "1773525699.11388",
+        "1773525699.12295",
+        "1773498365.8726",
+        "1773491439.6901",
+        "1773487463.1236",
+        "1773487463.1682",
+        "1773487463.1236",
+        "1773487469.2439",
+        "1773551742.5566",
+        "1773540260.3348",
+        "1773535981.2448",
+        "1773622714.510355",
+        "1773622715.511269",
+        "1773644332.544500",
+        "1773644332.545404",
+        "1773644332.546791",
+        "1773677394.640141",
+        "1773677394.641516",
+        "1773677396.641969"
+      ],
+      "hosts": [
+        "wazuh-manager",
+        "wazuh-dashboard",
+        "wazuh-indexer"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T23:01:39.800+0100",
+      "time_end": "2026-03-16T17:09:56.014+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal PAM session creation associated with legitimate logins."
+    },
+    {
+      "fact_id": "fact-pam-session-closed-admin-wazuh-hosts-2026-03-14-2026-03-16",
+      "category": "session",
+      "title": "PAM login sessions closed for user 'admin' (and some 'root') on wazuh hosts",
+      "summary": "Multiple PAM alerts show login sessions closing for user 'admin' on wazuh-manager, wazuh-dashboard, and wazuh-indexer; some session-closed events also reference user 'root' (not all sessions have preceding opens in this batch).",
+      "related_alert_ids": [
+        "1773514149.10661",
+        "1773502897.9900",
+        "1773541298.4522",
+        "1773545575.4907",
+        "1773556027.6466",
+        "1773628203.514242",
+        "1773629052.516499",
+        "1773629052.517248",
+        "1773647774.547526",
+        "1773647774.547909",
+        "1773647862.548578",
+        "1773648013.549251",
+        "1773677810.646080",
+        "1773677812.647025",
+        "1773678598.647770",
+        "1773680352.651829",
+        "1773680352.652222",
+        "1773680352.652609"
+      ],
+      "hosts": [
+        "wazuh-manager",
+        "wazuh-dashboard",
+        "wazuh-indexer"
+      ],
+      "users": [
+        "admin",
+        "root"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T16:41:37.877+0100",
+      "time_end": "2026-03-16T17:59:12.828+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal session termination following administrative activity or network disconnects."
+    },
+    {
+      "fact_id": "fact-ssh-connection-errors-wazuh-hosts-2026-03-14-2026-03-16",
+      "category": "connection_error",
+      "title": "sshd connection errors observed (reset by peer / timed out) on wazuh hosts",
+      "summary": "sshd reported connection reset by peer and connection timed out events on wazuh-manager, wazuh-dashboard, and wazuh-indexer at multiple times.",
+      "related_alert_ids": [
+        "1773502897.9626",
+        "1773514149.11047",
+        "1773541298.4248",
+        "1773545575.5292",
+        "1773556027.6851",
+        "1773628203.514629",
+        "1773629052.516896",
+        "1773647774.547244",
+        "1773647862.548302",
+        "1773648013.548965",
+        "1773677810.646467",
+        "1773677812.646743",
+        "1773678598.647418"
+      ],
+      "hosts": [
+        "wazuh-manager",
+        "wazuh-dashboard",
+        "wazuh-indexer"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T16:41:37.877+0100",
+      "time_end": "2026-03-16T17:29:58.521+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be normal network instability, client disconnects, or dropped SSH sessions."
+    },
+    {
+      "fact_id": "fact-sudo-admin-to-root-2026-03-14",
+      "category": "privilege_use",
+      "title": "User 'admin' executed sudo to root on wazuh-manager (including first-time sudo)",
+      "summary": "Alerts indicate user 'admin' executed sudo to ROOT, including a 'first time user executed sudo' event, with PAM session opened for user root around the same time.",
+      "related_alert_ids": [
+        "1773487469.2123",
+        "1773491445.7801",
+        "1773491445.8292",
+        "1773487469.2439"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin",
+        "root"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T12:24:29.382+0100",
+      "time_end": "2026-03-14T13:30:45.840+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Administrative privilege escalation via sudo is common for maintenance tasks; 'first time sudo' may occur after account provisioning or log rotation."
+    },
+    {
+      "fact_id": "fact-linux-file-integrity-passwd-shadow-2026-03-15",
+      "category": "file_change",
+      "title": "File integrity checksum changed for /etc/passwd and /etc/shadow on wazuh-manager",
+      "summary": "Syscheck reported integrity checksum changes to /etc/passwd and /etc/shadow on wazuh-manager.",
+      "related_alert_ids": [
+        "1773530826.0",
+        "1773530826.1224"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/passwd",
+        "/etc/shadow"
+      ],
+      "processes": [],
+      "time_start": "2026-03-15T00:27:06.486+0100",
+      "time_end": "2026-03-15T00:27:06.494+0100",
+      "suspiciousness": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be legitimate account/password changes, system updates, or configuration management affecting local accounts."
+    },
+    {
+      "fact_id": "fact-linux-file-integrity-resolvconf-2026-03-14-2026-03-16",
+      "category": "file_change",
+      "title": "File integrity checksum changed for /etc/resolv.conf on wazuh-manager (observed twice)",
+      "summary": "Syscheck reported integrity checksum changes to /etc/resolv.conf on wazuh-manager on two dates.",
+      "related_alert_ids": [
+        "1773475119.0",
+        "1773617236.1297"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/resolv.conf"
+      ],
+      "processes": [],
+      "time_start": "2026-03-14T08:58:39.789+0100",
+      "time_end": "2026-03-16T00:27:16.928+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "DNS configuration may change due to DHCP client updates, NetworkManager changes, VPN connections, or admin edits."
+    },
+    {
+      "fact_id": "fact-windows-remote-logon-admin-ntlm-100.98.239.60-2026-03-15",
+      "category": "authentication",
+      "title": "Windows network logon (type 3) for local user admin via NTLM from 100.98.239.60",
+      "summary": "On DESKTOP-HFAIJ07, a successful logon event (4624) indicates a network logon (type 3) for user 'admin' using NTLM (NtLmSsp) with source network address 100.98.239.60; corresponding 'special privileges assigned' events (4672) were logged for the same logon IDs.",
+      "related_alert_ids": [
+        "1773589926.1229861",
+        "1773589926.1226816",
+        "1773589926.1223771",
+        "1773598813.3204705",
+        "1773598813.3201656",
+        "1773598813.3198607"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:06.876+0100",
+      "time_end": "2026-03-15T19:20:13.738+0100",
+      "suspiciousness": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be legitimate remote access using NTLM (e.g., SMB/remote management) from a trusted IP; however NTLM usage can also be associated with older authentication flows."
+    },
+    {
+      "fact_id": "fact-windows-interactive-logon-admin-localhost-2026-03-16",
+      "category": "authentication",
+      "title": "Interactive logon successes for user admin on DESKTOP-HFAIJ07 with source address 127.0.0.1",
+      "summary": "On DESKTOP-HFAIJ07, 4624 events show successful interactive logons (logon type 2) for user 'admin' with process C:\\Windows\\System32\\svchost.exe and source network address 127.0.0.1; a 4672 event shows special privileges assigned to the linked logon ID.",
+      "related_alert_ids": [
+        "1773621275.34420",
+        "1773621275.42152",
+        "1773621275.49882"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "127.0.0.1"
+      ],
+      "files": [],
+      "processes": [
+        "C:\\Windows\\System32\\svchost.exe"
+      ],
+      "time_start": "2026-03-16T01:34:35.347+0100",
+      "time_end": "2026-03-16T01:34:35.377+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "May be a normal local console logon or local session creation recorded with loopback source."
+    },
+    {
+      "fact_id": "fact-windows-service-startup-type-changes-bits-2026-03-15-2026-03-16",
+      "category": "configuration_change",
+      "title": "Windows service startup type changes for Background Intelligent Transfer Service (BITS)",
+      "summary": "On DESKTOP-HFAIJ07, multiple events indicate BITS service start type toggled between 'auto start' and 'demand start' several times.",
+      "related_alert_ids": [
+        "1773589947.3160429",
+        "1773621661.503281",
+        "1773675610.632822",
+        "1773675734.634655",
+        "1773677577.642418",
+        "1773677710.644249",
+        "1773679242.648167",
+        "1773679377.649998",
+        "1773671821.625972",
+        "1773671945.627803"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:53:39.369+0100",
+      "time_end": "2026-03-16T17:42:57.173+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could occur due to Windows Update/maintenance, policy application, or system tuning scripts."
+    },
+    {
+      "fact_id": "fact-windows-service-startup-type-changes-trustedinstaller-2026-03-15-2026-03-16",
+      "category": "configuration_change",
+      "title": "Windows service startup type changes for Windows Modules Installer (TrustedInstaller)",
+      "summary": "On DESKTOP-HFAIJ07, events indicate Windows Modules Installer service startup type changed between auto start and demand start, including a change to demand start on 2026-03-16 01:34:36.",
+      "related_alert_ids": [
+        "1773597432.3179223",
+        "1773597471.3182618",
+        "1773597541.3184418",
+        "1773597547.3186218",
+        "1773597561.3188018",
+        "1773597642.3191413",
+        "1773597642.3193211",
+        "1773621276.52925"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T18:57:12.415+0100",
+      "time_end": "2026-03-16T01:34:36.769+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be due to Windows Update servicing stack behavior or system management actions."
+    },
+    {
+      "fact_id": "fact-windows-hosts-file-modified-2026-03-16",
+      "category": "file_change",
+      "title": "Windows hosts file integrity checksum changed",
+      "summary": "Syscheck reported an integrity checksum change for c:\\windows\\system32\\drivers\\etc\\hosts on DESKTOP-HFAIJ07.",
+      "related_alert_ids": [
+        "1773664499.562232"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "c:\\windows\\system32\\drivers\\etc\\hosts"
+      ],
+      "processes": [],
+      "time_start": "2026-03-16T13:34:59.711+0100",
+      "time_end": "2026-03-16T13:34:59.711+0100",
+      "suspiciousness": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be a legitimate change for local name resolution (e.g., developer/testing, security tooling, or admin update)."
+    },
+    {
+      "fact_id": "fact-windows-registry-integrity-changes-2026-03-16-1335",
+      "category": "configuration_change",
+      "title": "Multiple Windows registry integrity checksum changes and additions detected (syscheck)",
+      "summary": "On DESKTOP-HFAIJ07 around 13:35, syscheck reported multiple registry key/value checksum changes and new entries across several paths including Windows Defender policy/service keys, W32Time keys, VSS\\Diag keys (including added writer entries), Tcpip\\Parameters, and BITS.",
+      "related_alert_ids": [
+        "1773664514.623298",
+        "1773664514.621955",
+        "1773664513.620613",
+        "1773664513.619473",
+        "1773664513.618020",
+        "1773664513.616899",
+        "1773664513.615777",
+        "1773664513.614650",
+        "1773664513.613242",
+        "1773664513.612106",
+        "1773664513.610971",
+        "1773664513.609486",
+        "1773664513.608371",
+        "1773664513.606935",
+        "1773664513.605811",
+        "1773664513.604352",
+        "1773664513.602971",
+        "1773664513.601581",
+        "1773664513.600157",
+        "1773664513.598751",
+        "1773664513.597361",
+        "1773664513.595969",
+        "1773664513.594583",
+        "1773664513.593198",
+        "1773664513.592080",
+        "1773664513.590962",
+        "1773664513.589842",
+        "1773664513.588367",
+        "1773664513.587247",
+        "1773664512.586569",
+        "1773664512.585896",
+        "1773664512.583953",
+        "1773664512.582781",
+        "1773664512.581612",
+        "1773664512.580460",
+        "1773664512.579308",
+        "1773664512.578141",
+        "1773664512.576148",
+        "1773664506.575055",
+        "1773664506.573726",
+        "1773664506.572510",
+        "1773664506.571313",
+        "1773664506.570094",
+        "1773664506.567735",
+        "1773664506.568902",
+        "1773664506.566577",
+        "1773664500.565361",
+        "1773664500.564145"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-16T13:35:00.704+0100",
+      "time_end": "2026-03-16T13:35:14.885+0100",
+      "suspiciousness": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be due to Windows updates, Defender policy refresh, VSS/backup component registration, time service configuration updates, or network stack changes."
+    },
+    {
+      "fact_id": "fact-windows-restart-initiated-2026-03-15-16",
+      "category": "service_state",
+      "title": "System restart initiated on DESKTOP-HFAIJ07 (two events with different initiating contexts)",
+      "summary": "On DESKTOP-HFAIJ07, restarts were initiated by RuntimeBroker.exe on behalf of user DESKTOP-HFAIJ07\\admin (unplanned) and later by svchost.exe on behalf of NT AUTHORITY\\SYSTEM (planned, service pack).",
+      "related_alert_ids": [
+        "1773589837.1196028",
+        "1773621185.7811"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "DESKTOP-HFAIJ07\\admin",
+        "NT AUTHORITY\\SYSTEM"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "C:\\Windows\\System32\\RuntimeBroker.exe",
+        "C:\\Windows\\system32\\svchost.exe"
+      ],
+      "time_start": "2026-03-15T16:50:37.538+0100",
+      "time_end": "2026-03-16T01:33:05.849+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Restarts may be user-initiated or due to Windows update/maintenance operations."
+    },
+    {
+      "fact_id": "fact-windows-user-logoff-admin-2026-03-15-16",
+      "category": "session",
+      "title": "User logoff events for admin on DESKTOP-HFAIJ07",
+      "summary": "DESKTOP-HFAIJ07 logged multiple admin logoff-related events including user-initiated logoff (4647) and session termination (4634) with logon types 3 and 7.",
+      "related_alert_ids": [
+        "1773589843.1208329",
+        "1773589837.1199696",
+        "1773591609.3176729",
+        "1773598815.3212055",
+        "1773598815.3215106",
+        "1773589927.1268559",
+        "1773589927.1266177",
+        "1773617236.1297",
+        "1773620922.3726",
+        "1773621192.11521",
+        "1773621192.10021",
+        "1773621195.16059",
+        "1773621195.18297"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:50:37.773+0100",
+      "time_end": "2026-03-16T01:33:15.129+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal user session termination and lock/unlock related logoffs."
+    },
+    {
+      "fact_id": "fact-windows-time-changed-localservice-svchost-2026-03-16",
+      "category": "configuration_change",
+      "title": "System time changed on DESKTOP-HFAIJ07 by LOCAL SERVICE via svchost.exe",
+      "summary": "Three security events (4616) indicate the system time was changed with subject NT AUTHORITY\\LOCAL SERVICE (S-1-5-19) and process C:\\Windows\\System32\\svchost.exe (PID 0x1720).",
+      "related_alert_ids": [
+        "1773635903.533029",
+        "1773635903.536252",
+        "1773635903.539477"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "NT AUTHORITY\\LOCAL SERVICE"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "C:\\Windows\\System32\\svchost.exe"
+      ],
+      "time_start": "2026-03-16T05:38:23.295+0100",
+      "time_end": "2026-03-16T05:38:23.335+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Often generated by Windows Time Service/NTP adjustments."
+    },
+    {
+      "fact_id": "fact-windows-vss-idle-timeout-2026-03-15-16",
+      "category": "service_state",
+      "title": "VSS service shut down due to idle timeout on DESKTOP-HFAIJ07",
+      "summary": "Application events show Volume Shadow Copy Service (VSS) shutting down due to idle timeout on multiple occasions.",
+      "related_alert_ids": [
+        "1773597726.3195009",
+        "1773598142.3196808",
+        "1773612561.3221475",
+        "1773636087.542702"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T19:02:06.952+0100",
+      "time_end": "2026-03-16T05:41:27.303+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "VSS commonly stops when idle; may occur after backup/snapshot operations."
+    },
+    {
+      "fact_id": "fact-windows-software-protection-scheduled-restart-2026-03-15-16",
+      "category": "service_state",
+      "title": "Software Protection service restart scheduled repeatedly on DESKTOP-HFAIJ07",
+      "summary": "Numerous application events (16384) report 'Successfully scheduled Software Protection service for re-start' with reason 'RulesEngine' across 2026-03-15 and 2026-03-16 (various scheduled times).",
+      "related_alert_ids": [
+        "1773590581.3175134",
+        "1773590536.3173539",
+        "1773590259.3171944",
+        "1773590135.3167343",
+        "1773590035.3165748",
+        "1773589947.3160429",
+        "1773597565.3189818",
+        "1773597440.3181023",
+        "1773597565.3189818",
+        "1773614422.3223274",
+        "1773619055.2134",
+        "1773621096.6219",
+        "1773621382.498676",
+        "1773621342.497082",
+        "1773621800.505112",
+        "1773621891.506706",
+        "1773622168.508300",
+        "1773628761.514905",
+        "1773629834.517635",
+        "1773629897.519229",
+        "1773635903.539477",
+        "1773650619.549648",
+        "1773655540.551242",
+        "1773655585.552836",
+        "1773657891.554430",
+        "1773660008.556024",
+        "1773660205.557618",
+        "1773673263.629634",
+        "1773675319.631228",
+        "1773676588.636486",
+        "1773677190.638080",
+        "1773685757.653006",
+        "1773690323.654600",
+        "1773691916.656194",
+        "1773701860.657788",
+        "1773703757.0"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T17:02:16.760+0100",
+      "time_end": "2026-03-17T00:29:17.522+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "May be normal behavior of Windows Software Protection Platform (licensing/activation components) reacting to policy/rules evaluation."
+    },
+    {
+      "fact_id": "fact-windows-license-activation-failed-2026-03-15-16",
+      "category": "other",
+      "title": "Windows license activation (slui.exe) failures on DESKTOP-HFAIJ07",
+      "summary": "Application events show License Activation (slui.exe) failed with error codes including 0x80004005 and 0x8007139F, triggered by NetworkAvailable and UserLogon.",
+      "related_alert_ids": [
+        "1773589927.1282148",
+        "1773589927.1279791",
+        "1773621274.29730",
+        "1773621274.32065"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "slui.exe"
+      ],
+      "time_start": "2026-03-15T16:52:07.329+0100",
+      "time_end": "2026-03-16T01:34:34.955+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Common in unactivated systems, after network changes, or licensing service issues."
+    },
+    {
+      "fact_id": "fact-windows-system-error-netbt-duplicate-name-2026-03-15",
+      "category": "service_state",
+      "title": "Server service could not start due to NetBT transport bind failure (duplicate name)",
+      "summary": "DESKTOP-HFAIJ07 logged system errors indicating the server could not bind to \\Device\\NetBT_Tcpip_{B896D70C-E624-4D16-96CF-34C2A7F22749} because another computer on the network has the same name; server could not start.",
+      "related_alert_ids": [
+        "1773589925.1213226",
+        "1773589925.1214786",
+        "1773589925.1216346",
+        "1773589925.1210631"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:05.476+0100",
+      "time_end": "2026-03-15T16:52:05.500+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be caused by hostname conflict on the network (e.g., duplicate VM name) or transient network configuration issues."
+    },
+    {
+      "fact_id": "fact-windows-system-error-dcom-timeout-2026-03-15",
+      "category": "service_state",
+      "title": "DCOM server registration timeouts on DESKTOP-HFAIJ07",
+      "summary": "System errors indicate DCOM servers {AB8902B4-09CA-4BB6-B78D-A8F59079A8D5} and {AAC1009F-AB33-48F9-9A21-7F5B88426A2E} did not register within the required timeout.",
+      "related_alert_ids": [
+        "1773589838.1202198",
+        "1773589838.1203741",
+        "1773589838.1205284",
+        "1773589837.1198153"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:50:37.554+0100",
+      "time_end": "2026-03-15T16:50:38.600+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Often occurs during startup/shutdown or service initialization delays."
+    }
+  ],
+  "dropped_alert_ids": [
+    "1773621274.28394",
+    "1773621274.20874",
+    "1773621274.22209",
+    "1773635886.520823",
+    "1773635886.522151",
+    "1773635886.523391",
+    "1773635886.525787",
+    "1773635886.527053",
+    "1773589927.1261046",
+    "1773589926.1258847",
+    "1773589926.1251633",
+    "1773589926.1244417",
+    "1773589926.1237207",
+    "1773589927.1270941",
+    "1773589927.1272274",
+    "1773589927.1278453",
+    "1773589927.1263132",
+    "1773589927.1266177",
+    "1773589927.1268559",
+    "1773621185.7811",
+    "1773621192.16059",
+    "1773621192.18297",
+    "1773621193.13811",
+    "1773589837.1199696",
+    "1773589843.1208329",
+    "1773589843.1206827",
+    "1773621195.16059",
+    "1773621195.18297",
+    "1773598815.3212055",
+    "1773598815.3215106",
+    "1773598815.3217494",
+    "1773598815.3215106",
+    "1773621192.10021",
+    "1773589838.1203741",
+    "1773589838.1202198",
+    "1773589838.1205284",
+    "1773597726.3195009",
+    "1773598142.3196808",
+    "1773612561.3221475",
+    "1773636087.542702",
+    "1773621531.500270",
+    "1773590182.3168938",
+    "1773621274.22209",
+    "1773589927.1270941",
+    "1773589927.1272274"
+  ],
+  "extraction_notes": [
+    "Some alert IDs appear duplicated or represent near-identical events; where redundant, a subset may be dropped or merged into broader facts.",
+    "Several Windows 4624/4672 events refer to system accounts (DWM-2, UMFD-2) associated with interactive logon sessions; these were dropped as low-value background noise for incident prep compared to admin logons.",
+    "Many Software Protection scheduling events are repetitive; they were summarized into one service_state fact rather than enumerated individually."
+  ]
+}

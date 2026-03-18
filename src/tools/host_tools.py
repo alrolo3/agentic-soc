@@ -300,6 +300,10 @@ def search_host_historical_logs(
             for field, value in filters.items():
                 must_clauses.append(_build_filter_clause(field, value))
 
+        print(must_clauses)
+        print("gte", gte)
+        print("lte", lte)
+
         query = {
             "size": 100,
             "sort": [{"timestamp": {"order": "desc"}}],

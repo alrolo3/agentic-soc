@@ -9,7 +9,7 @@ host investigation (:class:`HostInvestigation`).
 from pydantic import BaseModel, Field, field_validator, model_validator
 from pydantic.dataclasses import dataclass
 
-from src.models.alerts import AlertRecord
+from src.models.alerts import NormalizedAlert
 
 
 class TriggeringAlertRef(BaseModel):
@@ -73,7 +73,7 @@ class PlannerHostContext:
     """Runtime context passed to the planner guardrails."""
 
     host: str
-    alerts: list[AlertRecord]
+    alerts: list[NormalizedAlert]
 
 
 class HostInvestigation(BaseModel):

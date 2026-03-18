@@ -8,8 +8,8 @@ Tier 1 Threat Hunter.
 
 from agents import Agent
 
-from src.agents.settings import model, PLANNER_MODEL_SETTINGS
-from src.agents.guardrails import planner_input_guardrail, planner_output_guardrail
+from src.soc_agents.settings import model, PLANNER_MODEL_SETTINGS
+from src.soc_agents.guardrails import planner_input_guardrail, planner_output_guardrail
 from src.models.investigation import HostPlan
 
 

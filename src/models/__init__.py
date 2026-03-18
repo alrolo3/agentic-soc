@@ -1,6 +1,6 @@
 """Models subpackage — alert and investigation data models."""
-
-from src.models.alerts import AlertRecord, parse_wazuh_alert, group_alerts_by_host
+from src.models.alerts import NormalizedAlert, normalize_wazuh_alert, normalize_alerts_batch
+from src.models.incident import IncidentFact, FactExtractionResult
 from src.models.investigation import (
     TriggeringAlertRef,
     HostPlan,
@@ -9,11 +9,13 @@ from src.models.investigation import (
 )
 
 __all__ = [
-    "AlertRecord",
-    "parse_wazuh_alert",
-    "group_alerts_by_host",
+    "NormalizedAlert",
+    "normalize_wazuh_alert",
+    "normalize_alerts_batch",
     "TriggeringAlertRef",
     "HostPlan",
     "PlannerHostContext",
     "HostInvestigation",
+    "IncidentFact",
+    "FactExtractionResult"
 ]

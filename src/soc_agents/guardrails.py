@@ -15,11 +15,11 @@ import re
 from agents import Agent, RunContextWrapper, input_guardrail, output_guardrail
 from agents import GuardrailFunctionOutput
 
-from src.models.alerts import AlertRecord
+from src.models.alerts import NormalizedAlert
 from src.models.investigation import HostPlan, PlannerHostContext
 
 
-def extract_known_ips(alerts: list[AlertRecord]) -> set[str]:
+def extract_known_ips(alerts: list[NormalizedAlert]) -> set[str]:
     """Return all IP addresses present in the serialised alert data."""
     ip_pattern = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
     ips: set[str] = set()

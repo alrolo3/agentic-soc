@@ -1,0 +1,600 @@
+{
+  "normalized_alerts": [
+    {
+      "timestamp": "2026-03-16T00:27:16.928+0100",
+      "alert_id": "1773617236.1297",
+      "agent_id": "000",
+      "agent_name": "wazuh-manager",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "550",
+      "rule_level": 7,
+      "rule_description": "Integrity checksum changed.",
+      "rule_groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified",
+        "syscheck_file"
+      ],
+      "syscheck_path": "/etc/resolv.conf",
+      "location": "syscheck",
+      "data_win_system_message": null,
+      "data_win_system_eventID": null,
+      "mitre_tactic": [
+        "Impact"
+      ],
+      "mitre_technique": [
+        "Stored Data Manipulation"
+      ],
+      "mitre_id": [
+        "T1565.001"
+      ]
+    },
+    {
+      "timestamp": "2026-03-15T23:40:22.087+0100",
+      "alert_id": "1773614422.3223274",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "60642",
+      "rule_level": 3,
+      "rule_description": "Software protection service scheduled successfully.",
+      "rule_groups": [
+        "windows",
+        "windows_application"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"Successfully scheduled Software Protection service for re-start at 2026-03-16T15:51:19Z. Reason: RulesEngine.\"",
+      "data_win_system_eventID": "16384",
+      "mitre_tactic": [],
+      "mitre_technique": [],
+      "mitre_id": []
+    },
+    {
+      "timestamp": "2026-03-15T23:09:21.795+0100",
+      "alert_id": "1773612561.3221475",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "60702",
+      "rule_level": 5,
+      "rule_description": "The VSS service is shutting down due to idle timeout.",
+      "rule_groups": [
+        "windows",
+        "windows_application"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"The VSS service is shutting down due to idle timeout. \"",
+      "data_win_system_eventID": "8224",
+      "mitre_tactic": [],
+      "mitre_technique": [],
+      "mitre_id": []
+    },
+    {
+      "timestamp": "2026-03-15T21:51:12.788+0100",
+      "alert_id": "1773607872.3219880",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "60642",
+      "rule_level": 3,
+      "rule_description": "Software protection service scheduled successfully.",
+      "rule_groups": [
+        "windows",
+        "windows_application"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"Successfully scheduled Software Protection service for re-start at 2026-03-16T15:51:10Z. Reason: RulesEngine.\"",
+      "data_win_system_eventID": "16384",
+      "mitre_tactic": [],
+      "mitre_technique": [],
+      "mitre_id": []
+    },
+    {
+      "timestamp": "2026-03-15T19:20:15.112+0100",
+      "alert_id": "1773598815.3217494",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "67023",
+      "rule_level": 3,
+      "rule_description": "Non service account logged off.",
+      "rule_groups": [
+        "windows",
+        " WEF"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"An account was logged off.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2281788850-3389769022-1814975268-1001\\r\\n\\tAccount Name:\\t\\tadmin\\r\\n\\tAccount Domain:\\t\\tDESKTOP-HFAIJ07\\r\\n\\tLogon ID:\\t\\t0x94F89E\\r\\n\\r\\nLogon Type:\\t\\t\\t7\\r\\n\\r\\nThis event is generated when a logon session is destroyed. It may be positively correlated with a logon event using the Logon ID value. Logon IDs are only unique between reboots on the same computer.\"",
+      "data_win_system_eventID": "4634",
+      "mitre_tactic": [],
+      "mitre_technique": [],
+      "mitre_id": []
+    },
+    {
+      "timestamp": "2026-03-15T19:20:15.100+0100",
+      "alert_id": "1773598815.3215106",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "67023",
+      "rule_level": 3,
+      "rule_description": "Non service account logged off.",
+      "rule_groups": [
+        "windows",
+        " WEF"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"An account was logged off.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2281788850-3389769022-1814975268-1001\\r\\n\\tAccount Name:\\t\\tadmin\\r\\n\\tAccount Domain:\\t\\tDESKTOP-HFAIJ07\\r\\n\\tLogon ID:\\t\\t0x94F8C1\\r\\n\\r\\nLogon Type:\\t\\t\\t7\\r\\n\\r\\nThis event is generated when a logon session is destroyed. It may be positively correlated with a logon event using the Logon ID value. Logon IDs are only unique between reboots on the same computer.\"",
+      "data_win_system_eventID": "4634",
+      "mitre_tactic": [],
+      "mitre_technique": [],
+      "mitre_id": []
+    },
+    {
+      "timestamp": "2026-03-15T19:20:15.084+0100",
+      "alert_id": "1773598815.3212055",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "67028",
+      "rule_level": 3,
+      "rule_description": "Special privileges assigned to new logon.",
+      "rule_groups": [
+        "windows",
+        " WEF"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"Special privileges assigned to new logon.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2281788850-3389769022-1814975268-1001\\r\\n\\tAccount Name:\\t\\tadmin\\r\\n\\tAccount Domain:\\t\\tDESKTOP-HFAIJ07\\r\\n\\tLogon ID:\\t\\t0x94F89E\\r\\n\\r\\nPrivileges:\\t\\tSeSecurityPrivilege\\r\\n\\t\\t\\tSeTakeOwnershipPrivilege\\r\\n\\t\\t\\tSeLoadDriverPrivilege\\r\\n\\t\\t\\tSeBackupPrivilege\\r\\n\\t\\t\\tSeRestorePrivilege\\r\\n\\t\\t\\tSeDebugPrivilege\\r\\n\\t\\t\\tSeSystemEnvironmentPrivilege\\r\\n\\t\\t\\tSeImpersonatePrivilege\\r\\n\\t\\t\\tSeDelegateSessionUserImpersonatePrivilege\"",
+      "data_win_system_eventID": "4672",
+      "mitre_tactic": [
+        "Defense Evasion",
+        "Privilege Escalation"
+      ],
+      "mitre_technique": [
+        "Domain Policy Modification"
+      ],
+      "mitre_id": [
+        "T1484"
+      ]
+    },
+    {
+      "timestamp": "2026-03-15T19:20:13.738+0100",
+      "alert_id": "1773598813.3204705",
+      "agent_id": "003",
+      "agent_name": "DESKTOP-HFAIJ07",
+      "agent_ip": null,
+      "data_srcip": null,
+      "data_srcuser": null,
+      "data_dstip": null,
+      "data_dstuser": null,
+      "rule_id": "92652",
+      "rule_level": 6,
+      "rule_description": "Successful Remote Logon Detected - User:\\admin - NTLM authentication, possible pass-the-hash attack.",
+      "rule_groups": [
+        "win_evt_channel",
+        "windows",
+        "authentication_success"
+      ],
+      "syscheck_path": null,
+      "location": "EventChannel",
+      "data_win_system_message": "\"An account was successfully logged on.\\r\\n\\r\\nSubject:\\r\\n\\tSecurity ID:\\t\\tS-1-0-0\\r\\n\\tAccount Name:\\t\\t-\\r\\n\\tAccount Domain:\\t\\t-\\r\\n\\tLogon ID:\\t\\t0x0\\r\\n\\r\\nLogon Information:\\r\\n\\tLogon Type:\\t\\t3\\r\\n\\tRestricted Admin Mode:\\t-\\r\\n\\tVirtual Account:\\t\\tNo\\r\\n\\tElevated Token:\\t\\tNo\\r\\n\\r\\nImpersonation Level:\\t\\tImpersonation\\r\\n\\r\\nNew Logon:\\r\\n\\tSecurity ID:\\t\\tS-1-5-21-2281788850-3389769022-1814975268-1001\\r\\n\\tAccount Name:\\t\\tadmin\\r\\n\\tAccount Domain:\\t\\tDESKTOP-HFAIJ07\\r\\n\\tLogon ID:\\t\\t0x941195\\r\\n\\tLinked Logon ID:\\t\\t0x0\\r\\n\\tNetwork Account Name:\\t-\\r\\n\\tNetwork Account Domain:\\t-\\r\\n\\tLogon GUID:\\t\\t{00000000-0000-0000-0000-000000000000}\\r\\n\\r\\nProcess Information:\\r\\n\\tProcess ID:\\t\\t0x0\\r\\n\\tProcess Name:\\t\\t-\\r\\n\\r\\nNetwork Information:\\r\\n\\tWorkstation Name:\\t-\\r\\n\\tSource Network Address:\\t100.98.239.60\\r\\n\\tSource Port:\\t\\t0\\r\\n\\r\\nDetailed Authentication Information:\\r\\n\\tLogon Process:\\t\\tNtLmSsp \\r\\n\\tAuthentication Package:\\tNTLM\\r\\n\\tTransited Services:\\t-\\r\\n\\tPackage Name (NTLM only):\\tNTLM V2\\r\\n\\tKey Length:\\t\\t128\\r\\n\\r\\nThis event is generated when a logon session is created. It is generated on the computer that was accessed.\\r\\n\\r\\nThe subject fields indicate the account on the local system which requested the logon. This is most commonly a service such as the Server service, or a local process such as Winlogon.exe or Services.exe.\\r\\n\\r\\nThe logon type field indicates the kind of logon that occurred. The most common types are 2 (interactive) and 3 (network).\\r\\n\\r\\nThe New Logon fields indicate the account for whom the new logon was created, i.e. the account that was logged on.\\r\\n\\r\\nThe network fields indicate where a remote logon request originated. Workstation name is not always available and may be left blank in some cases.\\r\\n\\r\\nThe impersonation level field indicates the extent to which a process in the logon session can impersonate.\\r\\n\\r\\nThe authentication information fields provide detailed information about this specific logon request.\\r\\n\\t- Logon GUID is a unique identifier that can be used to correlate this event with a KDC event.\\r\\n\\t- Transited services indicate which intermediate services have participated in this logon request.\\r\\n\\t- Package name indicates which sub-protocol was used among the NTLM protocols.\\r\\n\\t- Key length indicates the length of the generated session key. This will be 0 if no session key was requested.\"",
+      "data_win_system_eventID": "4624",
+      "mitre_tactic": [
+        "Defense Evasion",
+        "Lateral Movement",
+        "Persistence",
+        "Privilege Escalation",
+        "Initial Access"
+      ],
+      "mitre_technique": [
+        "Pass the Hash",
+        "Domain Accounts"
+      ],
+      "mitre_id": [
+        "T1550.002",
+        "T1078.002"
+      ]
+    }
+  ]
+}
+
+
+{
+  "facts": [
+    {
+      "fact_id": "F-001",
+      "category": "authentication",
+      "title": "SSH authentication success for user admin from IP 100.98.239.60 on wazuh-manager",
+      "summary": "Multiple successful SSH logins detected for the 'admin' account to the wazuh-manager host originating from source IP 100.98.239.60.",
+      "related_alert_ids": [
+        "1773551742.6007",
+        "1773540260.3789",
+        "1773535981.2889",
+        "1773525699.11835",
+        "1773498365.9167",
+        "1773491439.7342",
+        "1773487463.778",
+        "1773385823.438"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [
+        "sshd"
+      ],
+      "time_start": "2026-03-14T12:24:23.379+0100",
+      "time_end": "2026-03-15T06:15:42.332+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "This could be legitimate administrative access from a known management IP address."
+    },
+    {
+      "fact_id": "F-002",
+      "category": "authentication",
+      "title": "SSH authentication success for user admin to DESKTOP-HFAIJ07 from IP 100.98.239.60 via NTLM",
+      "summary": "Successful network logons (Logon Type 3) detected for the 'admin' account on host DESKTOP-HFAIJ07 originating from source IP 100.98.239.60 using NTLM authentication.",
+      "related_alert_ids": [
+        "1773598813.3204705",
+        "1773589926.1229861"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:06.876+0100",
+      "time_end": "2026-03-15T19:20:13.738+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be legitimate remote administration or file share access from a known IP; however, NTLM authentication and the specific alert rule (92652) mentioning 'possible pass-the-hash' warrant attention."
+    },
+    {
+      "fact_id": "F-003",
+      "category": "privilege_use",
+      "title": "Sudo executed by admin to root on wazuh-manager",
+      "summary": "The user 'admin' executed sudo commands to become 'root' on the wazuh-manager host. One event was flagged as the first time this user executed sudo.",
+      "related_alert_ids": [
+        "1773491445.7801",
+        "1773487469.2123"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin",
+        "root"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "sudo"
+      ],
+      "time_start": "2026-03-14T12:24:29.382+0100",
+      "time_end": "2026-03-14T13:30:45.840+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Standard administrative activity for a user with sudo privileges."
+    },
+    {
+      "fact_id": "F-004",
+      "category": "file_change",
+      "title": "File integrity changes on wazuh-manager: /etc/shadow and /etc/passwd modified",
+      "summary": "The integrity checksums of critical system files /etc/shadow and /etc/passwd were modified on the wazuh-manager host.",
+      "related_alert_ids": [
+        "1773530826.0",
+        "1773530826.1224"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/shadow",
+        "/etc/passwd"
+      ],
+      "processes": [],
+      "time_start": "2026-03-15T00:27:06.486+0100",
+      "time_end": "2026-03-15T00:27:06.494+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "These files are modified when user accounts are created or updated via standard tools (useradd, adduser) or automated scripts."
+    },
+    {
+      "fact_id": "F-005",
+      "category": "file_change",
+      "title": "File integrity change on wazuh-manager: /etc/resolv.conf modified",
+      "summary": "The integrity checksum of the DNS resolution configuration file /etc/resolv.conf was changed on the wazuh-manager host.",
+      "related_alert_ids": [
+        "1773617236.1297",
+        "1773475119.0"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/resolv.conf"
+      ],
+      "processes": [],
+      "time_start": "2026-03-14T08:58:39.789+0100",
+      "time_end": "2026-03-16T00:27:16.928+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Commonly modified by network managers (NetworkManager, systemd-resolved) or DHCP clients when DNS servers change."
+    },
+    {
+      "fact_id": "F-006",
+      "category": "file_change",
+      "title": "Firewall-related files deleted on wazuh-manager",
+      "summary": "Systemd unit files related to the firewalld service were deleted from /etc/systemd/system/ on the wazuh-manager host.",
+      "related_alert_ids": [
+        "1773388711.14980",
+        "1773388711.14260"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/systemd/system/multi-user.target.wants/firewalld.service",
+        "/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service"
+      ],
+      "processes": [],
+      "time_start": "2026-03-13T08:58:31.982+0100",
+      "time_end": "2026-03-13T08:58:31.982+0100",
+      "suspiciousness": "medium",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be part of system configuration or hardening (disabling firewalld), but disabling security services can also be an attacker tactic."
+    },
+    {
+      "fact_id": "F-007",
+      "category": "session",
+      "title": "User admin logged off from DESKTOP-HFAIJ07",
+      "summary": "Multiple logoff events recorded for the 'admin' account on host DESKTOP-HFAIJ07.",
+      "related_alert_ids": [
+        "1773598815.3217494",
+        "1773598815.3215106",
+        "1773591609.3176729"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T17:20:09.208+0100",
+      "time_end": "2026-03-15T19:20:15.112+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal user logoff activity."
+    },
+    {
+      "fact_id": "F-008",
+      "category": "service_state",
+      "title": "System restart initiated on DESKTOP-HFAIJ07 by admin",
+      "summary": "A system restart was initiated on host DESKTOP-HFAIJ07 by the user 'admin' via RuntimeBroker.exe.",
+      "related_alert_ids": [
+        "1773589837.1196028"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "RuntimeBroker.exe"
+      ],
+      "time_start": "2026-03-15T16:50:37.538+0100",
+      "time_end": "2026-03-15T16:50:37.538+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Standard user-initiated system restart."
+    },
+    {
+      "fact_id": "F-009",
+      "category": "service_state",
+      "title": "Windows Modules Installer service startup type changed on DESKTOP-HFAIJ07",
+      "summary": "The startup type of the 'Windows Modules Installer' service was toggled between auto start and demand start multiple times on host DESKTOP-HFAIJ07.",
+      "related_alert_ids": [
+        "1773597642.3193211",
+        "1773597642.3191413",
+        "1773597561.3188018",
+        "1773597547.3186218",
+        "1773597541.3184418",
+        "1773597471.3182618",
+        "1773597432.3179223"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T18:57:12.415+0100",
+      "time_end": "2026-03-15T19:00:42.815+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Typical behavior during Windows Update checks or installation processes."
+    },
+    {
+      "fact_id": "F-010",
+      "category": "connection_error",
+      "title": "NetBT name conflict error on DESKTOP-HFAIJ07",
+      "summary": "Multiple system errors reported indicating a NetBIOS over TCP/IP name conflict, preventing the server from binding to the transport.",
+      "related_alert_ids": [
+        "1773589925.1217906",
+        "1773589925.1216346",
+        "1773589925.1214786",
+        "1773589925.1213226"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:05.476+0100",
+      "time_end": "2026-03-15T16:52:05.500+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Network configuration issue where another device on the network has the same hostname."
+    },
+    {
+      "fact_id": "F-011",
+      "category": "connection_error",
+      "title": "SSH connection errors on wazuh-manager",
+      "summary": "Multiple SSH connection timeouts and resets detected on the wazuh-manager host.",
+      "related_alert_ids": [
+        "1773556027.6851",
+        "1773545575.5292",
+        "1773541298.4248",
+        "1773514149.11047",
+        "1773502897.9626",
+        "1773393785.18580",
+        "1773390352.17479"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "sshd"
+      ],
+      "time_start": "2026-03-13T09:25:52.500+0100",
+      "time_end": "2026-03-15T07:27:07.088+0100",
+      "suspiciousness": "low",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Network instability or interrupted SSH sessions."
+    }
+  ],
+  "dropped_alert_ids": [
+    "1773614422.3223274",
+    "1773612561.3221475",
+    "1773607872.3219880",
+    "1773598815.3212055",
+    "1773598813.3201656",
+    "1773598813.3198607",
+    "1773598142.3196808",
+    "1773597726.3195009",
+    "1773597565.3189818",
+    "1773597440.3181023",
+    "1773590581.3175134",
+    "1773590536.3173539",
+    "1773590259.3171944",
+    "1773590182.3168938",
+    "1773590135.3167343",
+    "1773590035.3165748",
+    "1773590019.3163916",
+    "1773589947.3160429",
+    "1773589927.1282148",
+    "1773589927.1279791",
+    "1773589927.1278453",
+    "1773589927.1272274",
+    "1773589927.1270941",
+    "1773589927.1268559",
+    "1773589927.1266177",
+    "1773589927.1263132",
+    "1773589926.1261046",
+    "1773589926.1258847",
+    "1773589926.1251633",
+    "1773589926.1244417",
+    "1773589926.1237207",
+    "1773589926.1226816",
+    "1773589926.1223771",
+    "1773589843.1210631",
+    "1773589843.1208329",
+    "1773589842.1206827",
+    "1773589838.1205284",
+    "1773589838.1203741",
+    "1773589838.1202198",
+    "1773589837.1199696",
+    "1773589837.1198153",
+    "1773556027.6466",
+    "1773551742.5566",
+    "1773545575.4907",
+    "1773541298.4522",
+    "1773540260.3348",
+    "1773535981.2448",
+    "1773525699.12295",
+    "1773525699.11388",
+    "1773514149.10661",
+    "1773502897.10285",
+    "1773502897.9900",
+    "1773498365.8726",
+    "1773491445.8292",
+    "1773491439.6901",
+    "1773491437.6516",
+    "1773491433.6141",
+    "1773487469.2439",
+    "1773487463.1682",
+    "1773487463.1236",
+    "1773393785.18194",
+    "1773390352.17094",
+    "1773390352.17819",
+    "1773390352.17479"
+  ],
+  "extraction_notes": [
+    "Alerts were grouped by activity type and entity to create coherent facts.",
+    "Repeated occurrences of the same pattern (e.g., service toggling, SSH auth) were merged into single facts with multiple alert IDs.",
+    "Low-level system/service events without clear security relevance were dropped or merged into higher-level summaries."
+  ]
+}

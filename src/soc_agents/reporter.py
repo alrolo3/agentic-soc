@@ -8,7 +8,7 @@ evidence, investigator notes) and synthesises it into a single structured
 
 from agents import Agent, handoff
 
-from src.agents.settings import model, REPORTER_MODEL_SETTINGS
+from src.soc_agents.settings import model, REPORTER_MODEL_SETTINGS
 from src.models.investigation import HostInvestigation
 
 

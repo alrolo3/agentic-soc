@@ -10,9 +10,10 @@ The LLM endpoint is read from the ``LLM_BASE_URL`` environment variable
 
 import os
 
+import httpx
+from agents import ModelSettings, OpenAIChatCompletionsModel, OpenAIResponsesModel
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
-from agents import ModelSettings, OpenAIChatCompletionsModel
 
 load_dotenv()
 
@@ -20,13 +21,22 @@ load_dotenv()
 # LLM client
 # ---------------------------------------------------------------------------
 
+
 client = AsyncOpenAI(
-    base_url=os.environ.get("LLM_BASE_URL", "http://192.168.8.166:1234/v1"),
+    timeout=httpx.Timeout(
+        connect=30.0,
+        read=3600.0,
+        write=60.0,
+        pool=60.0,
+    ),
+    max_retries=0,
+    base_url=os.environ.get("LLM_BASE_URL", "http://192.168.8.206:1234/v1"),
     api_key=os.environ.get("LLM_API_KEY", "dummy-key"),
 )
 
+
 model = OpenAIChatCompletionsModel(
-    "unsloth/qwen3.5-35b-a3b",
+    "qwen3.5-27b-claude-4.6-opus-reasoning-distilled@q4_k_m",
     openai_client=client,
 )
 
@@ -47,11 +57,24 @@ THINKING_GENERAL_TASKS_MODEL_SETTINGS = ModelSettings(
 )
 
 PLANNER_MODEL_SETTINGS = ModelSettings(
-    temperature=0.7,
+    temperature=0.6,
     top_p=0.95,
     verbosity="low",
-    presence_penalty=0.2,
+    presence_penalty=0.0,
     max_tokens=32768,
+    extra_body={
+        "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0,
+    },
+)
+
+FACT_EXTRACTOR_MODEL_SETTINGS = ModelSettings(
+    temperature=0.2,
+    top_p=0.9,
+    verbosity="low",
+    presence_penalty=0.0,
+    max_tokens=16384,
     extra_body={
         "top_k": 20,
         "min_p": 0.0,

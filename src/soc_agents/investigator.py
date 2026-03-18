@@ -9,8 +9,8 @@ gather factual evidence before handing off to the Reporter.
 from agents import Agent
 from agents.extensions.handoff_prompt import RECOMMENDED_PROMPT_PREFIX
 
-from src.agents.settings import model, INVESTIGATOR_MODEL_SETTINGS
-from src.agents.reporter import reporter_handoff
+from src.soc_agents.settings import model, INVESTIGATOR_MODEL_SETTINGS
+from src.soc_agents.reporter import reporter_handoff
 from src.tools.host_tools import (
     search_host_historical_logs,
     list_available_log_search_fields,

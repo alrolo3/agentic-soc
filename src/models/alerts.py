@@ -12,71 +12,101 @@ from typing import Any
 from pydantic import BaseModel
 
 
-class AlertRecord(BaseModel):
+class NormalizedAlert(BaseModel):
     """Normalised representation of a single Wazuh alert."""
 
-    alert_id: str
-
-    host: str
-    agent_id: str | None = None
-    agent_ip: str | None = None
-    manager: str | None = None
-
     timestamp: str
-    severity: int
+
+    alert_id: str | None = None
+
+    agent_id: str | None = None
+    agent_name: str | None = None
+    agent_ip: str | None = None
+
+    data_srcip: str | None = None
+    data_srcuser: str | None = None
+    data_dstip: str | None = None
+    data_dstuser: str | None = None
 
     rule_id: str | None = None
+    rule_level: int | None = None
     rule_description: str
     rule_groups: list[str] = []
 
+    syscheck_path: str | None = None
+    #syscheck.event
+
     location: str | None = None
-    decoder_name: str | None = None
+
+    data_win_system_message: str | None = None
+    data_win_system_eventID: str | None = None
 
     mitre_tactic: list[str] = []
     mitre_technique: list[str] = []
     mitre_id: list[str] = []
 
-    category: str | None = None
-    summary: str | None = None
-
-    full_log: str | None = None
+    #full_log: str | None = None
 
 
-def parse_wazuh_alert(item: dict[str, Any]) -> AlertRecord:
+def normalize_wazuh_alert(item: dict[str, Any]) -> NormalizedAlert:
     """Convert a raw OpenSearch hit into an :class:`AlertRecord`."""
 
     src = item.get("_source", {})
     rule = src.get("rule", {})
     agent = src.get("agent", {})
     manager = src.get("manager", {})
+    data = src.get("data", {})
     decoder = src.get("decoder", {})
+    syscheck = src.get("syscheck", {})
+
     mitre = rule.get("mitre", {})
 
-    return AlertRecord(
+    return NormalizedAlert(
         alert_id=str(src.get("id", item.get("_id", ""))),
-        host=agent.get("name", "unknown"),
+
+        agent_name=agent.get("name", "unknown"),
         agent_id=agent.get("id"),
-        manager=manager.get("name"),
 
         timestamp=src.get("timestamp", ""),
-        severity=int(rule.get("level", 0)),
-
+        rule_level=int(rule.get("level", 0)),
         rule_id=str(rule.get("id")) if rule.get("id") is not None else None,
         rule_description=rule.get("description", ""),
         rule_groups=rule.get("groups", []) or [],
 
         location=src.get("location"),
-        decoder_name=decoder.get("name"),
 
         mitre_tactic=mitre.get("tactic", []) or [],
         mitre_technique=mitre.get("technique", []) or [],
         mitre_id=mitre.get("id", []) or [],
 
-        full_log=src.get("full_log"),
+        data_win_system_message=data.get("win",{}).get("system", {}).get("message"),
+        data_win_system_eventID=data.get("win",{}).get("system", {}).get("eventID"),
+
+        data_srcip=data.get("srcip"),
+        data_srcuser=data.get("srcuser"),
+        data_dstip=data.get("dstip"),
+        data_dstuser=data.get("dstuser"),
+
+        syscheck_path=syscheck.get("path"),
+
+        #full_log=src.get("full_log"),
     )
 
+def normalize_alerts_batch(itens: list[dict[str, Any]]) -> list[NormalizedAlert]:
+    """Convert a list of raw OpenSearch hits into a list of :class:`NormalizedAlert`."""
 
-def group_alerts_by_host(alerts: list[AlertRecord]) -> dict[str, list[AlertRecord]]:
+    normalized_alerts = []
+    for item in itens:
+        normalized_alerts.append(normalize_wazuh_alert(item))
+
+    return normalized_alerts
+
+def sort_alerts_by_timestamp(alerts: list[NormalizedAlert]) -> list[NormalizedAlert]:
+    """Sort a list of :class:`AlertRecord` objects by timestamp."""
+    return sorted(alerts, key=lambda x: x.timestamp, reverse=True)
+
+
+#def group_alerts_by_host(alerts: list[AlertRecord]) -> dict[str, list[AlertRecord]]:
     """Group a flat list of :class:`AlertRecord` objects by hostname."""
 
     grouped: dict[str, list[AlertRecord]] = defaultdict(list)

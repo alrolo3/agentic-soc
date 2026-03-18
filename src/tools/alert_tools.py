@@ -7,14 +7,14 @@ Provides:
 * :func:`get_latest_24h_alerts_wazuh_severity_filtered` — same, filtered by
   minimum severity level.
 """
+from typing import Any
 
 from agents import function_tool
 
-from src.models.alerts import AlertRecord, parse_wazuh_alert
 from src.tools.connections import get_opensearch_client
 
 
-def get_latest_24h_alerts_wazuh() -> list[AlertRecord]:
+def get_latest_24h_alerts_wazuh() -> 'list[dict[str, Any]]':
     """Return the latest 24 h of Wazuh alerts as :class:`AlertRecord` objects."""
 
     client = get_opensearch_client()
@@ -28,30 +28,33 @@ def get_latest_24h_alerts_wazuh() -> list[AlertRecord]:
                     {
                         "range": {
                             "timestamp": {
-                                "gte": "now-1d/d-2d",
-                                "lte": "now-1d/d",
+                                "gte": "2026-03-12T00:00:00.000",
+                                "lte": "2026-03-15T23:30:00.000"
                             }
                         }
                     },
-                    {
-                        "term": {
-                            "agent.name": "wazuh-manager"
-                        }
-                    },
+                    # {
+                    #     "term": {
+                    #         "agent.name": "wazuh-manager"
+                    #     }
+                    # },
                 ],
                 "must_not": [
-                    {
-                        "term": {
-                            "location": "sca"
-                        }
-                    }
+                    {"term": {"location": "sca"}},
+                    {"term": {"location": "wazuh-monitord"}},
+                    {"term": {"location": "netstat listening ports"}},
+                    {"term": {"location": "wazuh-agent"}},
+                    {"term": {"location": r"active-response\active-responses.log"}},
+                    {"term": {"location": "wazuh-remoted"}},
+                    {"term": {"location": "vulnerability-detector"}},
                 ],
             }
         },
     }
 
     response = client.search(index="wazuh-alerts-4.x-*", body=query)
-    return [parse_wazuh_alert(hit) for hit in response["hits"]["hits"]]
+
+    return response["hits"]["hits"]
 
 
 @function_tool(strict_mode=False)
