@@ -16,9 +16,9 @@ from typing_extensions import TypedDict
 
 from src.models import NormalizedAlert
 from src.models.case import CaseBuildResult
-from src.langg.reflection import create_reflection_graph
-from src.langg.case_builder_main_graph import assistant_graph
-from src.langg.case_checker_graph import judge_graph
+from src.graphs.core.reflection import create_reflection_graph
+from src.graphs.case_builder.agent import assistant_graph
+from src.graphs.case_builder.judge import judge_graph
 
 
 # ── Resultado por host ────────────────────────────────────────────────────────

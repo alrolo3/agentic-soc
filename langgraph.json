@@ -1,7 +1,7 @@
 {
   "dependencies": ["."],
   "graphs": {
-    "soc_pipeline": "./src/langg/case_reflection.py:soc_pipeline"
+    "soc_pipeline": "./src/graphs/case_builder/pipeline.py:soc_pipeline"
   },
   "env": ".env"
 }

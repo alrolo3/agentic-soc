@@ -111,6 +111,6 @@ def group_alerts_by_host(alerts: list[NormalizedAlert]) -> dict[str, list[Normal
 
     grouped: dict[str, list[NormalizedAlert]] = defaultdict(list)
     for alert in alerts:
-        host = alert.host or "unknown"
+        host = alert.agent_name or "unknown"
         grouped[host].append(alert)
     return dict(grouped)
