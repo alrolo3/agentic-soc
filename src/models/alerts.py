@@ -106,10 +106,10 @@ def sort_alerts_by_timestamp(alerts: list[NormalizedAlert]) -> list[NormalizedAl
     return sorted(alerts, key=lambda x: x.timestamp, reverse=True)
 
 
-#def group_alerts_by_host(alerts: list[AlertRecord]) -> dict[str, list[AlertRecord]]:
+def group_alerts_by_host(alerts: list[NormalizedAlert]) -> dict[str, list[NormalizedAlert]]:
     """Group a flat list of :class:`AlertRecord` objects by hostname."""
 
-    grouped: dict[str, list[AlertRecord]] = defaultdict(list)
+    grouped: dict[str, list[NormalizedAlert]] = defaultdict(list)
     for alert in alerts:
         host = alert.host or "unknown"
         grouped[host].append(alert)

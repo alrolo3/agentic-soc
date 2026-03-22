@@ -1,0 +1,473 @@
+{
+  "cases": [
+    {
+      "case_id": "c1",
+      "title": "Critical System File Integrity Changes on wazuh-manager",
+      "summary": "Integrity checksum changes detected for /etc/passwd and /etc/shadow within seconds of each other, indicating potential user account modifications or unauthorized access.",
+      "fact_ids": [
+        "f2",
+        "f3"
+      ],
+      "related_alert_ids": [
+        "1773530826.1224",
+        "1773530826.0"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/shadow",
+        "/etc/passwd"
+      ],
+      "processes": [],
+      "time_start": "2026-03-15T00:27:06.486+0100",
+      "time_end": "2026-03-15T00:27:06.494+0100",
+      "case_type": "file_integrity_activity",
+      "severity": "high",
+      "hypothesis": "User account modifications occurred on wazuh-manager, potentially indicating administrative changes or unauthorized credential manipulation.",
+      "rationale": "f2 and f3 share the same host (wazuh-manager), involve critical system files (/etc/passwd and /etc/shadow), and have nearly identical timestamps (within milliseconds). These files are directly related to user authentication and should be grouped as a single operational story.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Legitimate administrative user account modifications or system updates.",
+      "recommended_action": "investigate"
+    },
+    {
+      "case_id": "c2",
+      "title": "DNS Configuration Changes on wazuh-manager",
+      "summary": "Multiple integrity checksum changes detected for /etc/resolv.conf over a multi-day period, suggesting DNS configuration modifications.",
+      "fact_ids": [
+        "f1"
+      ],
+      "related_alert_ids": [
+        "1773617236.1297",
+        "1773530826.0",
+        "1773475119.0"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/resolv.conf"
+      ],
+      "processes": [],
+      "time_start": "2026-03-14T08:58:39.789+0100",
+      "time_end": "2026-03-16T00:27:16.928+0100",
+      "case_type": "configuration_activity",
+      "severity": "medium",
+      "hypothesis": "DNS configuration is being modified on wazuh-manager, which could indicate network reconfiguration or potential DNS hijacking attempts.",
+      "rationale": "f1 involves a different file (/etc/resolv.conf) with a different time pattern (multi-day repeated changes) compared to f2/f3. While on the same host, this represents a distinct operational story focused on network configuration rather than user account management.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "DNS configuration changes during system updates or network reconfiguration.",
+      "recommended_action": "monitor"
+    },
+    {
+      "case_id": "c3",
+      "title": "Firewall Service Removal on wazuh-manager",
+      "summary": "Deletion of firewalld service symlinks detected, indicating firewall service uninstallation or reconfiguration.",
+      "fact_ids": [
+        "f4"
+      ],
+      "related_alert_ids": [
+        "1773388711.14980",
+        "1773388711.14260"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/systemd/system/multi-user.target.wants/firewalld.service",
+        "/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service"
+      ],
+      "processes": [],
+      "time_start": "2026-03-13T08:58:31.982+0100",
+      "time_end": "2026-03-13T08:58:31.982+0100",
+      "case_type": "service_activity",
+      "severity": "medium",
+      "hypothesis": "Firewall service was removed or reconfigured on wazuh-manager, potentially reducing host security posture.",
+      "rationale": "f4 involves firewall service files and represents a distinct operational story about security service configuration. While on the same host as other facts, it is temporally separate (March 13) and operationally distinct from user account changes or DNS modifications.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Firewall service uninstallation or reconfiguration during system maintenance.",
+      "recommended_action": "investigate"
+    },
+    {
+      "case_id": "c4",
+      "title": "Administrative Access Pattern on wazuh-manager",
+      "summary": "SSH authentication, sudo usage, and session activity for user admin from IP 100.98.239.60 over multiple days.",
+      "fact_ids": [
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "related_alert_ids": [
+        "1773551742.6007",
+        "1773540260.3789",
+        "1773535981.2889",
+        "1773525699.11835",
+        "1773498365.9167",
+        "1773491439.7342",
+        "1773487463.778",
+        "1773385823.438",
+        "1773491445.7801",
+        "1773487469.2123",
+        "1773556027.6466",
+        "1773551742.5566",
+        "1773545575.4907",
+        "1773541298.4522",
+        "1773540260.3348",
+        "1773535981.2448",
+        "1773525699.12295",
+        "1773525699.11388",
+        "1773502897.10285",
+        "1773502897.9900",
+        "1773498365.8726",
+        "1773491445.8292",
+        "1773491439.6901",
+        "1773491437.6516",
+        "1773491433.6141",
+        "1773487469.2439",
+        "1773487463.1682",
+        "1773487463.1236",
+        "1773393785.18194",
+        "1773390352.17094",
+        "1773390352.17819",
+        "1773385823.0"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin",
+        "root"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-13T08:10:23.677+0100",
+      "time_end": "2026-03-15T07:27:07.088+0100",
+      "case_type": "authentication_activity",
+      "severity": "low",
+      "hypothesis": "Regular administrative access pattern by user admin from known management IP, with expected sudo and session activity.",
+      "rationale": "f5, f6, and f7 all involve the same user (admin), same host (wazuh-manager), and overlapping time periods. They represent a coherent operational story of administrative access: SSH logins, privilege escalation via sudo, and corresponding session events.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Regular administrative access from a known management IP with normal privilege usage.",
+      "recommended_action": "monitor"
+    },
+    {
+      "case_id": "c5",
+      "title": "SSH Connection Instability on wazuh-manager",
+      "summary": "Multiple SSH connection timeout and reset events detected over multiple days.",
+      "fact_ids": [
+        "f8"
+      ],
+      "related_alert_ids": [
+        "1773556027.6851",
+        "1773545575.5292",
+        "1773541298.4248",
+        "1773514149.11047",
+        "1773502897.9626",
+        "1773393785.17479",
+        "1773390352.17479"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-13T09:25:52.500+0100",
+      "time_end": "2026-03-15T07:27:07.088+0100",
+      "case_type": "operational_noise",
+      "severity": "low",
+      "hypothesis": "Network instability or client-side connection issues causing SSH timeouts.",
+      "rationale": "f8 represents connection errors that are operationally distinct from successful authentication events. While temporally overlapping with c4, these are error conditions rather than access patterns and should be tracked separately for troubleshooting purposes.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Network instability or client-side connection issues.",
+      "recommended_action": "monitor"
+    },
+    {
+      "case_id": "c6",
+      "title": "Administrative Access to Windows Host DESKTOP-HFAIJ07",
+      "summary": "NTLM authentication, special privileges assignment, and session activity for user admin from IP 100.98.239.60 on Windows host.",
+      "fact_ids": [
+        "f9",
+        "f10",
+        "f11",
+        "f24"
+      ],
+      "related_alert_ids": [
+        "1773598813.3204705",
+        "1773589926.1229861",
+        "1773598815.3212055",
+        "1773598813.3201656",
+        "1773598813.3198607",
+        "1773589926.1226816",
+        "1773589926.1223771",
+        "1773589926.1263132",
+        "1773598815.3217494",
+        "1773598815.3215106",
+        "1773598142.3196808",
+        "1773589927.1268559",
+        "1773589927.1266177",
+        "1773591609.3176729",
+        "1773589843.1210631",
+        "1773589837.1199696",
+        "1773589843.1208329"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:50:43.464+0100",
+      "time_end": "2026-03-15T19:20:15.112+0100",
+      "case_type": "authentication_activity",
+      "severity": "medium",
+      "hypothesis": "Administrative user admin accessing Windows host from same IP as Linux management access, with elevated privileges and normal session lifecycle.",
+      "rationale": "f9, f10, f11, and f24 all involve the same user (admin) on the same Windows host (DESKTOP-HFAIJ07) within a tight time window on March 15. They form a coherent story of administrative access: NTLM logon, privilege assignment, session activity, and logoff.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Remote administrative access using NTLM authentication with normal session management.",
+      "recommended_action": "monitor"
+    },
+    {
+      "case_id": "c7",
+      "title": "Windows System Restart and Service Reinitialization on DESKTOP-HFAIJ07",
+      "summary": "System restart initiated by admin followed by Windows Search service startup, database attachment, and related service state changes.",
+      "fact_ids": [
+        "f25",
+        "f16",
+        "f17",
+        "f18",
+        "f23"
+      ],
+      "related_alert_ids": [
+        "1773589837.1196028",
+        "1773589927.1278453",
+        "1773589927.1272274",
+        "1773589927.1270941",
+        "1773589842.1206827"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [
+        "C:\\ProgramData\\Microsoft\\Search\\Data\\Applications\\Windows\\Windows.edb"
+      ],
+      "processes": [
+        "C:\\Windows\\System32\\RuntimeBroker.exe"
+      ],
+      "time_start": "2026-03-15T16:50:37.538+0100",
+      "time_end": "2026-03-15T16:52:07.220+0100",
+      "case_type": "service_activity",
+      "severity": "low",
+      "hypothesis": "System restart triggered by admin caused Windows Search service to reinitialize with database attachment and notification subscriber recovery.",
+      "rationale": "f25 (restart) directly precedes f16, f17, f18, and f23 (Windows Search service startup sequence). These facts share the same host, tight time window (within 90 seconds), and represent a clear cause-effect chain of system restart followed by service initialization.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "User-initiated system restart for updates or maintenance with normal service recovery.",
+      "recommended_action": "close"
+    },
+    {
+      "case_id": "c8",
+      "title": "Windows Update Service Configuration Changes on DESKTOP-HFAIJ07",
+      "summary": "Multiple startup type changes for Windows Modules Installer and Background Intelligent Transfer Service, consistent with Windows Update activity.",
+      "fact_ids": [
+        "f12",
+        "f13"
+      ],
+      "related_alert_ids": [
+        "1773597642.3193211",
+        "1773597642.3191413",
+        "1773589927.1270941",
+        "1773589925.1217906",
+        "1773589925.1216346",
+        "1773589925.1214786",
+        "1773589925.1213226",
+        "1773590019.3163916"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:53:39.369+0100",
+      "time_end": "2026-03-15T19:00:42.815+0100",
+      "case_type": "service_activity",
+      "severity": "low",
+      "hypothesis": "Windows Update service configuration changes during maintenance window.",
+      "rationale": "f12 and f13 both involve Windows Update-related services (Modules Installer and BITS) with startup type changes. They share the same host and represent a coherent operational story of update service management, temporally close to the system restart in c7 but operationally distinct.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Windows Update service configuration changes during maintenance.",
+      "recommended_action": "close"
+    },
+    {
+      "case_id": "c9",
+      "title": "Windows System Service Operations on DESKTOP-HFAIJ07",
+      "summary": "VSS idle timeout, Software Protection scheduling, and license activation events representing normal Windows service behavior.",
+      "fact_ids": [
+        "f14",
+        "f15",
+        "f26"
+      ],
+      "related_alert_ids": [
+        "1773612561.3221475",
+        "1773598142.3196808",
+        "1773597726.3195009",
+        "1773614422.3223274",
+        "1773607872.3219880",
+        "1773597565.3189818",
+        "1773597440.3181023",
+        "1773590581.3175134",
+        "1773590536.3173539",
+        "1773590259.3171944",
+        "1773590135.3167343",
+        "1773590035.3165748",
+        "1773589947.3160429",
+        "1773589927.1282148",
+        "1773589927.1279791"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:07.360+0100",
+      "time_end": "2026-03-15T23:40:22.087+0100",
+      "case_type": "operational_noise",
+      "severity": "low",
+      "hypothesis": "Normal Windows background service operations including VSS, licensing, and software protection.",
+      "rationale": "f14, f15, and f26 all represent routine Windows service behavior with low suspiciousness. They are grouped as operational noise to avoid creating excessive low-priority cases while still tracking these events for completeness.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal Windows licensing service operation and VSS idle timeout behavior.",
+      "recommended_action": "close"
+    },
+    {
+      "case_id": "c10",
+      "title": "Windows System Account Activity on DESKTOP-HFAIJ07",
+      "summary": "Local logons and privilege assignments for DWM-2 and UMFD-2 system accounts during session initialization.",
+      "fact_ids": [
+        "f19",
+        "f20"
+      ],
+      "related_alert_ids": [
+        "1773589926.1251633",
+        "1773589926.1244417",
+        "1773589926.1237207",
+        "1773589926.1261046",
+        "1773589926.1258847"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "DWM-2",
+        "UMFD-2"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "C:\\Windows\\System32\\winlogon.exe"
+      ],
+      "time_start": "2026-03-15T16:52:06.954+0100",
+      "time_end": "2026-03-15T16:52:06.985+0100",
+      "case_type": "authentication_activity",
+      "severity": "low",
+      "hypothesis": "Normal Windows system account logons for Desktop Window Manager and Font Driver Host services during session initialization.",
+      "rationale": "f19 and f20 involve the same system accounts (DWM-2, UMFD-2) with nearly identical timestamps. They represent a coherent story of Windows system service initialization and should be grouped together as routine operational activity.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal Windows system account logons for desktop and font services.",
+      "recommended_action": "close"
+    },
+    {
+      "case_id": "c11",
+      "title": "Network Configuration Issues on DESKTOP-HFAIJ07",
+      "summary": "NetBIOS name conflict and DCOM registration timeout errors indicating network or service startup issues.",
+      "fact_ids": [
+        "f21",
+        "f22"
+      ],
+      "related_alert_ids": [
+        "1773589925.1217906",
+        "1773589925.1216346",
+        "1773589925.1214786",
+        "1773589925.1213226",
+        "1773589838.1205284",
+        "1773589838.1203741",
+        "1773589838.1202198",
+        "1773589837.1198153"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:50:38.568+0100",
+      "time_end": "2026-03-15T16:52:05.500+0100",
+      "case_type": "operational_noise",
+      "severity": "low",
+      "hypothesis": "Network configuration issues including duplicate computer name and temporary service registration delays during system startup.",
+      "rationale": "f21 and f22 both represent network/service connectivity errors occurring within the same time window on DESKTOP-HFAIJ07. While f21 (NetBIOS conflict) has medium suspiciousness, it is likely a configuration issue rather than malicious activity. Grouping as operational noise for tracking.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Network configuration issue with duplicate computer name and temporary service startup delays.",
+      "recommended_action": "monitor"
+    },
+    {
+      "case_id": "c12",
+      "title": "Secure Boot Firmware Update on DESKTOP-HFAIJ07",
+      "summary": "Secure Boot CA/keys update notification in virtualized environment (Proxmox/EDK II firmware).",
+      "fact_ids": [
+        "f27"
+      ],
+      "related_alert_ids": [
+        "1773590182.3168938"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:56:22.445+0100",
+      "time_end": "2026-03-15T16:56:22.445+0100",
+      "case_type": "configuration_activity",
+      "severity": "low",
+      "hypothesis": "Normal firmware/driver update notification in virtualized environment.",
+      "rationale": "f27 is a standalone event about Secure Boot configuration in a virtualized environment. It does not share strong operational relationships with other facts and represents routine firmware maintenance.",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Normal firmware/driver update notification in virtualized environment.",
+      "recommended_action": "close"
+    }
+  ],
+  "unassigned_fact_ids": [],
+  "build_notes": [
+    "Separated /etc/passwd and /etc/shadow changes (f2, f3) from /etc/resolv.conf changes (f1) despite same host because they represent different operational stories: user account management vs DNS configuration.",
+    "Grouped SSH authentication (f5), sudo usage (f6), and session events (f7) together as they form a coherent administrative access pattern on wazuh-manager.",
+    "Separated SSH connection errors (f8) from successful authentication (c4) as errors represent operational issues rather than access patterns.",
+    "Created separate Windows cases by operational story: admin access (c6), system restart/service initialization (c7), update services (c8), routine service operations (c9), system accounts (c10), and network errors (c11).",
+    "All facts assigned to cases; no unassigned facts.",
+    "Severity assignments reflect the security relevance: file integrity changes on critical files rated high, authentication patterns rated low-medium based on context, operational noise rated low."
+  ]
+}

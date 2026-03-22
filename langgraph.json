@@ -1,7 +1,7 @@
 {
   "dependencies": ["."],
   "graphs": {
-    "agent": "./src/agent2.py:agent"
+    "soc_pipeline": "./src/langg/case_reflection.py:soc_pipeline"
   },
   "env": ".env"
 }

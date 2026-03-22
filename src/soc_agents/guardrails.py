@@ -11,11 +11,13 @@ Provides input and output guardrails for the Planner agent:
 """
 
 import re
+from typing import Counter, Any
 
 from agents import Agent, RunContextWrapper, input_guardrail, output_guardrail
 from agents import GuardrailFunctionOutput
 
 from src.models.alerts import NormalizedAlert
+from src.models.incidentV2 import IncidentObservationResultV2
 from src.models.investigation import HostPlan, PlannerHostContext
 
 
@@ -120,3 +122,31 @@ async def planner_output_guardrail(
         },
         tripwire_triggered=False,
     )
+
+
+def validate_extraction_consistency(input_alerts: list[NormalizedAlert], extraction: IncidentObservationResultV2):
+    input_ids = {alert.alert_id for alert in input_alerts}
+
+    extracted_ids = set()
+    for observation in extraction.observations:
+        extracted_ids.update(observation.related_alert_ids)
+
+    dropped_ids = set(extraction.dropped_alert_ids)
+
+    # 1. Check for hallucinated IDs
+    hallucinated = (extracted_ids | dropped_ids) - input_ids
+    if hallucinated:
+        print(f"LLM hallucinated alert IDs: {hallucinated}")
+       # raise ValueError(f"LLM hallucinated alert IDs: {hallucinated}")
+
+    # 2. Check for missing/orphaned IDs
+    missing = input_ids - (extracted_ids | dropped_ids)
+    if missing:
+        print(f"LLM missed these alert IDs entirely: {missing}")
+        #raise ValueError(f"LLM missed these alert IDs entirely: {missing}")
+
+    # 3. Check for duplicates between facts and dropped
+    overlap = extracted_ids.intersection(dropped_ids)
+    if overlap:
+        print(f"Alert IDs cannot be both facts and dropped: {overlap}")
+        #raise ValueError(f"Alert IDs cannot be both facts and dropped: {overlap}")

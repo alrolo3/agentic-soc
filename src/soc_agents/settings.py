@@ -30,13 +30,13 @@ client = AsyncOpenAI(
         pool=60.0,
     ),
     max_retries=0,
-    base_url=os.environ.get("LLM_BASE_URL", "http://192.168.8.206:1234/v1"),
+    base_url=os.environ.get("LLM_BASE_URL", "http://100.103.228.51:1234/v1"),
     api_key=os.environ.get("LLM_API_KEY", "dummy-key"),
 )
 
 
-model = OpenAIChatCompletionsModel(
-    "qwen3.5-27b-claude-4.6-opus-reasoning-distilled@q4_k_m",
+model = OpenAIResponsesModel(
+    "minimax-m2.5@q8_0",
     openai_client=client,
 )
 
@@ -69,14 +69,56 @@ PLANNER_MODEL_SETTINGS = ModelSettings(
     },
 )
 
-FACT_EXTRACTOR_MODEL_SETTINGS = ModelSettings(
-    temperature=0.2,
-    top_p=0.9,
+CASE_BUILDER_MODEL_SETTINGS = ModelSettings(
+    temperature=0.5,
+    top_p=0.95,
     verbosity="low",
     presence_penalty=0.0,
     max_tokens=16384,
     extra_body={
         "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0,
+        'enable_thinking': True
+    },
+)
+
+CASE_BUILDER_MODEL_MINIMAX_SETTINGS = ModelSettings(
+    temperature=0.3,
+    top_p=0.95,
+    verbosity="low",
+    presence_penalty=0.0,
+    max_tokens=16384,
+    extra_body={
+        "top_k": 40,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0,
+    },
+)
+
+
+FACT_EXTRACTOR_MODEL_SETTINGS = ModelSettings(
+    temperature=0.3,
+    top_p=0.95,
+    presence_penalty=0.0,
+    max_tokens=32768,
+    extra_body={
+        "top_k": 20,
+        "min_p": 0.0,
+        "repetition_penalty": 1.0,
+        'enable_thinking': True,
+        "reasoning_effort": "high"
+    },
+)
+
+FACT_EXTRACTOR_MODEL_MINIMAX_SETTINGS = ModelSettings(
+    temperature=1,
+    top_p=0.95,
+    verbosity="low",
+    presence_penalty=0.0,
+    max_tokens=16384,
+    extra_body={
+        "top_k": 40,
         "min_p": 0.0,
         "repetition_penalty": 1.0,
     },

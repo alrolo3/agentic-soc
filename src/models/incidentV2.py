@@ -1,20 +1,13 @@
 from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
+from src.models import NormalizedAlert
 
-class IncidentFactV2(BaseModel):
-    fact_id: str
-    category: Literal[
-        "authentication",
-        "session",
-        "privilege_use",
-        "file_change",
-        "network_exposure",
-        "connection_error",
-        "service_state",
-        "configuration_change",
-        "other",
-    ]
+
+class IncidentObservationV2(BaseModel):
+    # Notice: thinking_process was removed from here
+    observation_id: str
+
     title: str = Field(min_length=1, max_length=180)
     summary: str = Field(min_length=1, max_length=800)
 
@@ -29,19 +22,8 @@ class IncidentFactV2(BaseModel):
     time_start: str
     time_end: str
 
-    suspiciousness: Literal["low", "medium", "high"]
-    confidence: Literal["low", "medium", "high"] = "medium"
-
     benign_explanation_possible: bool = True
     benign_explanation: str | None = None
-
-    aggregation_kind: Literal[
-        "single_alert",
-        "multi_alert_same_event",
-        "repeated_pattern",
-    ] = "single_alert"
-
-    absorbed_alert_ids: list[str] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_benign_explanation(self):
@@ -50,8 +32,12 @@ class IncidentFactV2(BaseModel):
         return self
 
 
-class FactExtractionResultV2(BaseModel):
-    facts: list[IncidentFactV2] = Field(default_factory=list)
+class IncidentObservationResultV2(BaseModel):
+    #thinking_process: str = Field(
+    #   description="Analyze the raw alerts, explain how you will group the alert IDs, and map out the observations before generating them."
+    #)
+
+    observations: list[IncidentObservationV2] = Field(default_factory=list)
+
     dropped_alert_ids: list[str] = Field(default_factory=list)
-    consumed_alert_ids: list[str] = Field(default_factory=list)
     extraction_notes: list[str] = Field(default_factory=list)

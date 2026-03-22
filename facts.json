@@ -1,0 +1,492 @@
+{
+  "facts": [
+    {
+      "fact_id": "fact-1",
+      "category": "file_change",
+      "title": "/etc/passwd modified",
+      "summary": "Integrity checksum changed for /etc/passwd.",
+      "related_alert_ids": [
+        "1773530826.0"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/passwd"
+      ],
+      "processes": [],
+      "time_start": "2026-03-15T00:27:06.486+0100",
+      "time_end": "2026-03-15T00:27:06.486+0100",
+      "suspiciousness": "medium",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be a legitimate account or password file update.",
+      "aggregation_kind": "single_alert",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-2",
+      "category": "file_change",
+      "title": "/etc/shadow modified",
+      "summary": "Integrity checksum changed for /etc/shadow.",
+      "related_alert_ids": [
+        "1773530826.1224"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/shadow"
+      ],
+      "processes": [],
+      "time_start": "2026-03-15T00:27:06.494+0100",
+      "time_end": "2026-03-15T00:27:06.494+0100",
+      "suspiciousness": "medium",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be a legitimate password-related change.",
+      "aggregation_kind": "single_alert",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-3",
+      "category": "session",
+      "title": "SSH login sessions for admin",
+      "summary": "Multiple SSH authentication successes for admin from 100.98.239.60, with PAM sessions opened and later closed.",
+      "related_alert_ids": [
+        "1773525699.11835",
+        "1773525699.11388",
+        "1773525699.12295",
+        "1773535981.2889",
+        "1773535981.2448",
+        "1773540260.3789",
+        "1773540260.3348",
+        "1773545575.5292",
+        "1773545575.4907",
+        "1773551742.6007",
+        "1773551742.5566",
+        "1773556027.6851",
+        "1773556027.6466",
+        "1773385823.438",
+        "1773385823.0",
+        "1773491439.7342",
+        "1773491439.6901",
+        "1773491445.9167",
+        "1773491445.8292",
+        "1773502897.9626",
+        "1773502897.9900",
+        "1773514149.11047",
+        "1773514149.10661"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-13T08:10:23.677+0100",
+      "time_end": "2026-03-15T07:27:07.088+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could reflect legitimate remote administration or maintenance via SSH.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-4",
+      "category": "privilege_use",
+      "title": "Admin used sudo to root",
+      "summary": "Admin executed sudo to root, including a first-time sudo event.",
+      "related_alert_ids": [
+        "1773487469.2123",
+        "1773491445.7801"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin",
+        "root"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-14T12:24:29.382+0100",
+      "time_end": "2026-03-14T13:30:45.840+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be normal administrative privilege escalation.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-5",
+      "category": "session",
+      "title": "Windows remote logon by admin from 100.98.239.60",
+      "summary": "DESKTOP-HFAIJ07 recorded successful NTLM network logons for admin from 100.98.239.60, with special privileges assigned to the new logon.",
+      "related_alert_ids": [
+        "1773589926.1229861",
+        "1773589926.1226816",
+        "1773589926.1223771",
+        "1773598813.3204705",
+        "1773598813.3201656",
+        "1773598813.3198607"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [
+        "100.98.239.60"
+      ],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:06.860+0100",
+      "time_end": "2026-03-15T19:20:13.738+0100",
+      "suspiciousness": "medium",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be a legitimate remote Windows login, though NTLM network logons may also occur in administrative remote access.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-6",
+      "category": "session",
+      "title": "Local Windows logons created for system-managed accounts",
+      "summary": "DESKTOP-HFAIJ07 logged on local virtual accounts DWM-2 and UMFD-2 via winlogon.exe.",
+      "related_alert_ids": [
+        "1773589926.1251633",
+        "1773589926.1244417",
+        "1773589926.1237207",
+        "1773589926.1258847",
+        "1773589926.1261046"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [
+        "DWM-2",
+        "UMFD-2"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "C:\\Windows\\System32\\winlogon.exe"
+      ],
+      "time_start": "2026-03-15T16:52:06.907+0100",
+      "time_end": "2026-03-15T16:52:06.985+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "These are normal Windows system-managed logons.",
+      "aggregation_kind": "multi_alert_same_event",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-7",
+      "category": "service_state",
+      "title": "Windows services shut down or restarted",
+      "summary": "On DESKTOP-HFAIJ07, VSS shut down due to idle timeout, Windows Search Service started, and Software Protection was scheduled for restart.",
+      "related_alert_ids": [
+        "1773589838.1203741",
+        "1773589838.1205284",
+        "1773589838.1202198",
+        "1773589927.1278453",
+        "1773589927.1270941",
+        "1773589927.1272274",
+        "1773589927.1279791",
+        "1773589927.1282148",
+        "1773590135.3167343",
+        "1773590182.3168938",
+        "1773590259.3171944",
+        "1773590536.3173539",
+        "1773590581.3175134",
+        "1773597440.3181023",
+        "1773597471.3182618",
+        "1773597541.3184418",
+        "1773597547.3186218",
+        "1773597561.3188018",
+        "1773597565.3189818",
+        "1773607872.3219880",
+        "1773612561.3221475",
+        "1773614422.3223274"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [
+        "SearchIndexer",
+        "slui.exe"
+      ],
+      "time_start": "2026-03-15T16:50:38.568+0100",
+      "time_end": "2026-03-15T23:40:22.087+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "These appear consistent with routine Windows service activity and scheduled maintenance.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-8",
+      "category": "configuration_change",
+      "title": "Windows Modules Installer startup type changed repeatedly",
+      "summary": "The Windows Modules Installer service startup type changed multiple times between demand start and auto start on DESKTOP-HFAIJ07.",
+      "related_alert_ids": [
+        "1773590019.3163916",
+        "1773590019.3163916",
+        "1773597541.3184418",
+        "1773597547.3186218",
+        "1773597561.3188018",
+        "1773597642.3191413",
+        "1773597642.3193211",
+        "1773597432.3179223",
+        "1773597471.3182618"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:53:39.369+0100",
+      "time_end": "2026-03-15T19:00:42.815+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be an update or installer changing the service startup mode.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-9",
+      "category": "service_state",
+      "title": "Windows server service binding error",
+      "summary": "DESKTOP-HFAIJ07 reported that the server could not bind to NetBT_Tcpip because another computer on the network has the same name.",
+      "related_alert_ids": [
+        "1773589925.1213226",
+        "1773589925.1214786",
+        "1773589925.1216346",
+        "1773589925.1217906"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:52:05.476+0100",
+      "time_end": "2026-03-15T16:52:05.500+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "This can occur due to a duplicate host name on the network.",
+      "aggregation_kind": "multi_alert_same_event",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-10",
+      "category": "connection_error",
+      "title": "SSH connection failures and session closures",
+      "summary": "Several SSH connection timeouts and connection resets were logged, along with PAM session closures.",
+      "related_alert_ids": [
+        "1773541298.4248",
+        "1773541298.4522",
+        "1773556027.6851",
+        "1773556027.6466",
+        "1773514149.11047",
+        "1773514149.10661",
+        "1773393785.18580",
+        "1773393785.18194",
+        "1773390352.17479",
+        "1773390352.17094",
+        "1773502897.9626",
+        "1773502897.9900"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [
+        "admin"
+      ],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-13T10:23:05.082+0100",
+      "time_end": "2026-03-15T07:27:07.088+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could reflect interrupted or aborted SSH sessions.",
+      "aggregation_kind": "repeated_pattern",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-11",
+      "category": "file_change",
+      "title": "Firewall service links deleted",
+      "summary": "Symlink entries for firewalld service were deleted under /etc/systemd/system.",
+      "related_alert_ids": [
+        "1773388711.14980",
+        "1773388711.14260"
+      ],
+      "hosts": [
+        "wazuh-manager"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [
+        "/etc/systemd/system/multi-user.target.wants/firewalld.service",
+        "/etc/systemd/system/dbus-org.fedoraproject.FirewallD1.service"
+      ],
+      "processes": [],
+      "time_start": "2026-03-13T08:58:31.982+0100",
+      "time_end": "2026-03-13T08:58:31.982+0100",
+      "suspiciousness": "medium",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "Could be the result of a firewall service uninstall or reconfiguration.",
+      "aggregation_kind": "multi_alert_same_event",
+      "absorbed_alert_ids": []
+    },
+    {
+      "fact_id": "fact-12",
+      "category": "other",
+      "title": "Secure Boot CA/keys update notice",
+      "summary": "DESKTOP-HFAIJ07 reported that Secure Boot CA/keys need to be updated.",
+      "related_alert_ids": [
+        "1773590182.3168938"
+      ],
+      "hosts": [
+        "DESKTOP-HFAIJ07"
+      ],
+      "users": [],
+      "ips": [],
+      "files": [],
+      "processes": [],
+      "time_start": "2026-03-15T16:56:22.445+0100",
+      "time_end": "2026-03-15T16:56:22.445+0100",
+      "suspiciousness": "low",
+      "confidence": "high",
+      "benign_explanation_possible": true,
+      "benign_explanation": "This appears to be a system notice rather than a security event.",
+      "aggregation_kind": "single_alert",
+      "absorbed_alert_ids": []
+    }
+  ],
+  "dropped_alert_ids": [],
+  "consumed_alert_ids": [
+    "1773530826.0",
+    "1773530826.1224",
+    "1773525699.11835",
+    "1773525699.11388",
+    "1773525699.12295",
+    "1773535981.2889",
+    "1773535981.2448",
+    "1773540260.3789",
+    "1773540260.3348",
+    "1773545575.5292",
+    "1773545575.4907",
+    "1773551742.6007",
+    "1773551742.5566",
+    "1773556027.6851",
+    "1773556027.6466",
+    "1773385823.438",
+    "1773385823.0",
+    "1773491439.7342",
+    "1773491439.6901",
+    "1773491445.9167",
+    "1773491445.8292",
+    "1773502897.9626",
+    "1773502897.9900",
+    "1773514149.11047",
+    "1773514149.10661",
+    "1773487469.2123",
+    "1773491445.7801",
+    "1773589926.1229861",
+    "1773589926.1226816",
+    "1773589926.1223771",
+    "1773598813.3204705",
+    "1773598813.3201656",
+    "1773598813.3198607",
+    "1773589926.1251633",
+    "1773589926.1244417",
+    "1773589926.1237207",
+    "1773589926.1258847",
+    "1773589926.1261046",
+    "1773589838.1203741",
+    "1773589838.1205284",
+    "1773589838.1202198",
+    "1773589927.1278453",
+    "1773589927.1270941",
+    "1773589927.1272274",
+    "1773589927.1279791",
+    "1773589927.1282148",
+    "1773590135.3167343",
+    "1773590182.3168938",
+    "1773590259.3171944",
+    "1773590536.3173539",
+    "1773590581.3175134",
+    "1773597440.3181023",
+    "1773597471.3182618",
+    "1773597541.3184418",
+    "1773597547.3186218",
+    "1773597561.3188018",
+    "1773597565.3189818",
+    "1773607872.3219880",
+    "1773612561.3221475",
+    "1773614422.3223274",
+    "1773590019.3163916",
+    "1773597541.3184418",
+    "1773597547.3186218",
+    "1773597561.3188018",
+    "1773597642.3191413",
+    "1773597642.3193211",
+    "1773597432.3179223",
+    "1773597471.3182618",
+    "1773589925.1213226",
+    "1773589925.1214786",
+    "1773589925.1216346",
+    "1773589925.1217906",
+    "1773541298.4248",
+    "1773541298.4522",
+    "1773556027.6851",
+    "1773556027.6466",
+    "1773514149.11047",
+    "1773514149.10661",
+    "1773393785.18580",
+    "1773393785.18194",
+    "1773390352.17479",
+    "1773390352.17094",
+    "1773502897.9626",
+    "1773502897.9900",
+    "1773388711.14980",
+    "1773388711.14260",
+    "1773590182.3168938"
+  ],
+  "extraction_notes": [
+    "Merged repeated SSH/PAM authentication and session events for the same user and source IP.",
+    "Kept Windows remote logons separate from Linux SSH events.",
+    "Grouped repeated Windows service-startup and service-state events by main service and host.",
+    "Excluded alert-level MITRE labels from the fact wording; facts are limited to directly observable events."
+  ]
+}
