@@ -6,14 +6,9 @@ It receives a batch of normalized Wazuh alerts (as a HumanMessage with JSON)
 and returns a structured IncidentObservationResultV2 serialized as an AIMessage.
 """
 
-import json
-
-from dotenv import load_dotenv
 from langchain_core.messages import AIMessage
-from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, MessagesState, START, END
-from openai import api_key
 
 from src.models.incidentV2 import IncidentObservationResultV2
 
@@ -24,7 +19,6 @@ _base_llm = ChatOpenAI(
     temperature=0.5,
     #base_url="http://100.103.228.51:1234/v1",
     #use_responses_api=True,
-    api_key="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"
 )
 
 # Le decimos al LLM que responda siguiendo el schema de IncidentObservationResultV2
@@ -115,5 +109,5 @@ def build_assistant_graph():
     return builder.compile()
 
 
-# Instancia compilada lista para importar en observation_reflection.py
+# Instancia compilada lista para importar en pipeline.py
 assistant_graph = build_assistant_graph()

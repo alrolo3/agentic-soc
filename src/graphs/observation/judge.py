@@ -7,9 +7,7 @@ validates the draft against the original alerts, and either:
   - Returns None              → VALIDATION_PASSED (loop ends)
   - Returns a HumanMessage    → VALIDATION_FAILED with issues (loop continues)
 """
-from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage
-from langchain_ollama import ChatOllama
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, MessagesState, START, END
 
@@ -21,7 +19,6 @@ _judge_llm = ChatOpenAI(
     temperature=0.5,
     #base_url="http://100.103.228.51:1234/v1",
     #use_responses_api=True,
-    api_key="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"
 )
 
 

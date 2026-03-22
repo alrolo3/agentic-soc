@@ -2,23 +2,20 @@
 Reflection pipeline for SOC Incident Observation.
 
 Assembles the assistant_graph and judge_graph using create_reflection_graph
-from the langgraph-reflection library, and exposes the main entry point:
+and exposes the main entry point:
     run_extract_incident_observations()
-
-Replaces the AgentAI SDK Runner.run() call in the original pipeline.
 """
 
 import json
 
-from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage
 
-
-from src.langg.observation_judge_graph import judge_graph
-from src.langg.observation_main_graph import assistant_graph
-from src.langg.reflection import create_reflection_graph
+from src.graphs.observation.judge import judge_graph
+from src.graphs.observation.agent import assistant_graph
+from src.graphs.core.reflection import create_reflection_graph
 from src.models import NormalizedAlert
 from src.models.incidentV2 import IncidentObservationResultV2
+
 # ── 1. Ensamblar el grafo de reflection ───────────────────────────────────────
 
 reflection_app = create_reflection_graph(assistant_graph, judge_graph).compile()
@@ -30,8 +27,6 @@ def _build_initial_message(normalized_alerts: list[NormalizedAlert]) -> HumanMes
     """
     Converts the normalized alert batch into the first HumanMessage
     that kicks off the reflection loop.
-
-    Equivalent to the payload_input dict passed to Runner.run() before.
     """
     payload = {
         "task": (
@@ -77,9 +72,6 @@ async def run_extract_incident_observations(
     """
     Main entry point for the SOC observation pipeline.
 
-    Replaces:
-        await Runner.run(observation_agentV2, input=..., max_turns=8)
-
     Args:
         normalized_alerts: the full batch of normalized Wazuh alerts.
 
@@ -91,8 +83,6 @@ async def run_extract_incident_observations(
     invoke_result = reflection_app.invoke(
         {"messages": [initial_message]},
         config={"recursion_limit": 50},
-        # recursion_limit=10 permite ~3-4 ciclos completos
-        # assistant → judge → assistant → judge...
     )
 
     return _extract_final_result(invoke_result)
