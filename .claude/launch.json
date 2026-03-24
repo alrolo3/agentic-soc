@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "SOC Pipeline",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["main.py"],
+      "port": 8000
+    },
+    {
+      "name": "LangGraph Dev Server",
+      "runtimeExecutable": "langgraph",
+      "runtimeArgs": ["dev"],
+      "port": 8123
+    }
+  ]
+}
