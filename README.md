@@ -80,15 +80,29 @@ flowchart TD
         IDA
     end
 
-    %% ── Stage 5: Evidence Aggregation & Verdict ───────────
-    SC --> EA["Evidence Aggregator"]
-    TH --> EA
-    FA --> EA
-    NET --> EA
-    IDA --> EA
+    %% ── Stage 5: IoC Swarm ──────────────────────────────
+    SC --> SB["Shared Evidence Board"]
+    TH --> SB
+    FA --> SB
+    NET --> SB
+    IDA --> SB
+
+    SB --> IOC_EX["IoC Extractor Agent"]
+    IOC_EX -->|"extracted IoCs"| IOC_EN["IoC Enrichment Agent"]
+    IOC_EN -->|"enriched IoCs"| SB
+    IOC_EN -->|"new leads"| TD
+
+    subgraph S5["5 · IoC Swarm"]
+        SB
+        IOC_EX
+        IOC_EN
+    end
+
+    %% ── Stage 6: Evidence Aggregation & Verdict ───────────
+    SB --> EA["Evidence Aggregator"]
     EA --> HI["HostInvestigation"]
 
-    subgraph S5["5 · Evidence Aggregation & Verdict"]
+    subgraph S6["6 · Evidence Aggregation & Verdict"]
         EA
         HI
     end
@@ -159,12 +173,12 @@ A priority queue ranks cases by severity and type, then the action router dispat
 
 ### 4. Investigation Pipeline
 
-The core autonomous investigation engine. A Planner Agent creates a structured investigation plan from the case, decomposes it into discrete tasks, and a dispatcher fans them out to specialized cybersecurity agents in parallel.
+The core autonomous investigation engine. A Planner Agent creates a structured investigation plan from the case, decomposes it into discrete tasks, and a dispatcher fans them out to specialized cybersecurity agents in parallel. Specialist findings flow into a shared evidence board used by the IoC Swarm (Stage 5).
 
 | | |
 |---|---|
 | **Input** | `IncidentCaseSeed` from the investigation queue |
-| **Output** | `SpecialistFinding[]` from each agent |
+| **Output** | `SpecialistFinding[]` posted to the Shared Evidence Board |
 | **Reflection** | Planner uses Agent + Judge loop; Judge has access to a RAG agent for document retrieval |
 | **Code** | `src/graphs/investigation/` *(planned)* |
 
@@ -184,19 +198,47 @@ The core autonomous investigation engine. A Planner Agent creates a structured i
 | **Network Analyst** | Network connections, lateral movement patterns, C2 indicators | `search_host_historical_logs()` (network filters), syscollector (ports, netaddr, netiface, netproto) |
 | **Identity Analyst** | Authentication anomalies, privilege escalation, account compromise | `search_host_historical_logs()` (auth filters), syscollector (users, groups) |
 
-### 5. Evidence Aggregation & Verdict
+### 5. IoC Swarm
 
-Collects findings from all specialist agents, correlates evidence against the original hypotheses, and produces a final investigation verdict.
+A swarm architecture that continuously extracts and enriches Indicators of Compromise as investigation findings arrive. Unlike the parallel-and-collect pattern of Stage 4, the IoC Swarm operates as a feedback loop — enrichment results can trigger new specialist tasks, creating an iterative investigation cycle.
 
 | | |
 |---|---|
-| **Input** | `SpecialistFinding[]` + original `IncidentCaseSeed` + `HostPlan` |
-| **Output** | `HostInvestigation` (verdict, confidence, next_actions) |
+| **Input** | `SpecialistFinding[]` on the Shared Evidence Board |
+| **Output** | Enriched IoCs fed back to the board; new leads dispatched to specialists |
+| **Code** | `src/graphs/investigation/ioc_swarm/` *(planned)* |
+
+**Shared Evidence Board** — a central state store where all specialist agents post findings and the IoC agents read/write. Acts as the coordination backbone for the swarm.
+
+**IoC Extractor Agent** scans specialist findings and extracts indicators:
+- IP addresses, domains, URLs, file hashes (MD5/SHA1/SHA256)
+- Email addresses, registry keys, process names, certificate thumbprints
+- MITRE ATT&CK technique IDs, CVE references
+
+**IoC Enrichment Agent** checks extracted IoCs against external threat intelligence sources:
+- VirusTotal, AbuseIPDB, MISP, OTX AlienVault, Shodan
+- Correlates matches back to the investigation — confirms or disproves hypotheses
+- When enrichment reveals new leads (e.g., a C2 domain resolving to additional IPs), it dispatches new tasks back to the Task Dispatcher, triggering further specialist investigation
+
+| Agent | Role | Sources |
+|---|---|---|
+| **IoC Extractor** | Parse findings → structured IoCs | Specialist findings on the Shared Evidence Board |
+| **IoC Enrichment** | Check IoCs against external intel, feed back results and new leads | VirusTotal, AbuseIPDB, MISP, OTX, Shodan |
+
+### 6. Evidence Aggregation & Verdict
+
+Collects all findings from the Shared Evidence Board — specialist results, extracted IoCs, and enrichment data — correlates evidence against the original hypotheses, and produces a final investigation verdict.
+
+| | |
+|---|---|
+| **Input** | Shared Evidence Board contents + original `IncidentCaseSeed` + `HostPlan` |
+| **Output** | `HostInvestigation` (verdict, confidence, next_actions, IoCs) |
 | **Code** | `src/graphs/investigation/aggregator.py` *(planned)* |
 
 The verdict includes:
 - **Verdict** — e.g., "True Positive - Compromised", "False Positive - Benign", "Inconclusive"
-- **Confidence** — Low / Medium / High based on evidence quality
+- **Confidence** — Low / Medium / High based on evidence quality and IoC enrichment matches
+- **IoCs** — confirmed indicators with enrichment context and source attribution
 - **Next Actions** — containment steps, escalation, or further monitoring
 
 ---
@@ -214,6 +256,8 @@ The verdict includes:
 | `TriageDecision` | `src/models/triage.py` | Planned | Routing decision with priority score and rationale |
 | `InvestigationTask` | `src/models/investigation.py` | Planned | Discrete task assigned to a specialist agent |
 | `SpecialistFinding` | `src/models/investigation.py` | Planned | Evidence and observations from a single specialist agent |
+| `ExtractedIoC` | `src/models/ioc.py` | Planned | Structured indicator (IP, hash, domain, etc.) extracted from findings |
+| `EnrichedIoC` | `src/models/ioc.py` | Planned | IoC with threat intel context from external sources |
 
 ---
 
@@ -230,7 +274,10 @@ Wazuh / OpenSearch (raw hits)
         └── investigate
               → HostPlan + InvestigationTask[]
                 → SpecialistFinding[] (5 agents in parallel)
-                  → HostInvestigation (verdict + confidence + next_actions)
+                  → Shared Evidence Board
+                    → IoC Extractor → IoC Enrichment ⟲ (feedback loop → new leads)
+                      → Evidence Aggregator
+                        → HostInvestigation (verdict + confidence + IoCs + next_actions)
 ```
 
 ---
@@ -255,16 +302,20 @@ src/
 │   ├── triage/                      # Stage 3 (planned)
 │   │   └── router.py                # Priority queue + action routing
 │   │
-│   └── investigation/               # Stages 4–5 (planned)
+│   └── investigation/               # Stages 4–6 (planned)
 │       ├── planner.py               # Investigation planner agent + judge
 │       ├── dispatcher.py            # Task fan-out via Send()
 │       ├── aggregator.py            # Evidence aggregation → verdict
-│       └── agents/
-│           ├── syscollector.py      # Host inventory specialist
-│           ├── threat_hunter.py     # Log correlation & IOC hunting
-│           ├── forensic.py          # File integrity & artifact analysis
-│           ├── network.py           # Network traffic & lateral movement
-│           └── identity.py          # Authentication & privilege analysis
+│       ├── agents/
+│       │   ├── syscollector.py      # Host inventory specialist
+│       │   ├── threat_hunter.py     # Log correlation & IOC hunting
+│       │   ├── forensic.py          # File integrity & artifact analysis
+│       │   ├── network.py           # Network traffic & lateral movement
+│       │   └── identity.py          # Authentication & privilege analysis
+│       └── ioc_swarm/               # Stage 5: IoC feedback loop
+│           ├── evidence_board.py    # Shared state store for findings
+│           ├── extractor.py         # IoC extraction from findings
+│           └── enrichment.py        # External threat intel lookups
 │
 ├── models/
 │   ├── alerts.py                    # NormalizedAlert
