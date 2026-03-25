@@ -1,4 +1,4 @@
-"""Models subpackage — alert and investigation data models."""
+"""Models subpackage — alert, case, triage, and investigation data models."""
 from src.models.alerts import (
     NormalizedAlert,
     normalize_wazuh_alert,
@@ -6,7 +6,9 @@ from src.models.alerts import (
     sort_alerts_by_timestamp,
     group_alerts_by_host,
 )
+from src.models.case import IncidentCaseSeed, CaseBuildResult
 from src.models.incident import IncidentFact, FactExtractionResult
+from src.models.triage import TriageDecision, TriageResult
 from src.models.investigation import (
     TriggeringAlertRef,
     HostPlan,
@@ -20,6 +22,10 @@ __all__ = [
     "normalize_alerts_batch",
     "sort_alerts_by_timestamp",
     "group_alerts_by_host",
+    "IncidentCaseSeed",
+    "CaseBuildResult",
+    "TriageDecision",
+    "TriageResult",
     "TriggeringAlertRef",
     "HostPlan",
     "PlannerHostContext",
