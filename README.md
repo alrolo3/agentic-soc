@@ -57,6 +57,7 @@ flowchart TD
     %% ── Stage 4: Investigation Pipeline ───────────────────
     IQ --> IP["Investigation Planner"]
     IP <-->|"reflection loop"| IPJ["Planner Judge"]
+    IPJ <-->|"document retrieval"| RAG["RAG Agent"]
     IP --> HP["HostPlan + InvestigationTask[]"]
     HP --> TD["Task Dispatcher"]
 
@@ -69,6 +70,7 @@ flowchart TD
     subgraph S4["4 · Investigation Pipeline"]
         IP
         IPJ
+        RAG
         HP
         TD
         SC
@@ -163,12 +165,14 @@ The core autonomous investigation engine. A Planner Agent creates a structured i
 |---|---|
 | **Input** | `IncidentCaseSeed` from the investigation queue |
 | **Output** | `SpecialistFinding[]` from each agent |
-| **Reflection** | Planner uses Agent + Judge loop; specialists are tool-calling agents |
+| **Reflection** | Planner uses Agent + Judge loop; Judge has access to a RAG agent for document retrieval |
 | **Code** | `src/graphs/investigation/` *(planned)* |
 
 **Investigation Planner** receives the case and produces:
 - `HostPlan` — hypotheses (must include a benign option), hunting objectives, evidence to collect, success criteria
 - `InvestigationTask[]` — discrete tasks each tagged with a specialist agent type
+
+**Planner Judge** validates the investigation plan and can query a **RAG Agent** to retrieve relevant documents (playbooks, threat intelligence reports, SOPs) to assess whether the plan covers known attack patterns and follows established procedures.
 
 **Task Dispatcher** uses LangGraph `Send()` to fan out tasks in parallel to:
 
