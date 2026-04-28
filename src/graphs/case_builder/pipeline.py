@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
+from openai import APITimeoutError, APIConnectionError
 from pydantic import BaseModel
 from typing_extensions import TypedDict
 
@@ -157,26 +158,35 @@ def run_host_reflection(state: dict) -> dict:
 
         print(f"  [{host}] Done — validation {'PASSED' if validation_passed else 'PASSED (with notes)'}.")
 
-    except GraphRecursionError:
-        # El loop no convergió antes del límite de recursión
-        # Extraemos el mejor draft disponible y el último feedback del checker
-        print(f"  [{host}] Recursion limit reached — extracting best available draft.")
+    except (GraphRecursionError, APITimeoutError, APIConnectionError) as exc:
+        # Recovery path for two failure modes:
+        #   - GraphRecursionError: reflection loop did not converge in time
+        #   - APITimeoutError / APIConnectionError: a single LLM call timed out
+        #     or the connection dropped (common when the local model server is
+        #     under load from parallel hosts)
+        # In both cases we try to salvage the best draft already produced.
+        reason = (
+            "Recursion limit reached"
+            if isinstance(exc, GraphRecursionError)
+            else f"LLM call failed ({type(exc).__name__})"
+        )
+        print(f"  [{host}] {reason} — extracting best available draft.")
 
         if last_state is None:
-            # Nunca llegamos a tener un estado — error real
+            # No state was ever produced — first call failed before returning anything.
             raise RuntimeError(
-                f"[{host}] Recursion limit hit before any state was produced. "
-                "Check the LLM output format."
-            )
+                f"[{host}] {reason} before any state was produced. "
+                f"Underlying error: {exc!r}"
+            ) from exc
 
         draft, feedback = _extract_from_messages(last_state["messages"])
         validation_passed = False
 
         if draft is None:
             raise RuntimeError(
-                f"[{host}] Recursion limit hit and no valid CaseBuildResult found in state. "
-                "Check the LLM output format."
-            )
+                f"[{host}] {reason} and no valid CaseBuildResult found in state. "
+                f"Underlying error: {exc!r}"
+            ) from exc
 
         print(f"  [{host}] Extracted draft with {len(draft.cases)} cases. Pending feedback: {bool(feedback)}")
 

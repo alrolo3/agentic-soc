@@ -191,7 +191,9 @@ def print_case_summary(case_results: list[HostCaseResult]) -> None:
         status = "PASSED" if r.validation_passed else "LIMIT"
         print(f"  {r.host}: {status} — {len(r.case_result.cases)} cases")
         if r.last_checker_feedback:
-            print(f"    Pending feedback: {r.last_checker_feedback[:200]}...")
+            print(f"    Pending feedback:")
+            for line in r.last_checker_feedback.splitlines() or [r.last_checker_feedback]:
+                print(f"      {line}")
 
 
 # ── Main ─────────────────────────────────────────────────────────────────────

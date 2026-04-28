@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOC Case Builder — Viewer</title>
+<title>SOC Pipeline — Viewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +20,7 @@
     --yellow:    #e3b341;
     --red:       #f85149;
     --purple:    #bc8cff;
+    --orange:    #ff6b35;
     --low:       #3fb950;
     --medium:    #e3b341;
     --high:      #ff6b35;
@@ -59,11 +60,13 @@
     border-bottom: 1px solid var(--border);
     background: var(--surface);
     position: sticky; top: 0; z-index: 200;
+    gap: 24px;
   }
   .logo {
     font-family: var(--display); font-size: 18px; font-weight: 800;
     letter-spacing: -.5px; color: #fff;
     display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0;
   }
   .logo-icon {
     width: 26px; height: 26px;
@@ -75,9 +78,28 @@
     0%,100% { box-shadow: 0 0 0 0 rgba(0,229,255,0); }
     50%      { box-shadow: 0 0 14px 4px rgba(0,229,255,.35); }
   }
-  .header-stats { display: flex; gap: 24px; font-size: 11px; color: var(--muted); }
-  .stat-item { display: flex; flex-direction: column; align-items: flex-end; }
-  .stat-value { font-size: 16px; font-weight: 700; color: var(--accent); font-family: var(--display); }
+  .header-stats {
+    display: flex; gap: 20px; font-size: 11px; color: var(--muted);
+    flex-wrap: wrap; justify-content: flex-end;
+  }
+  .stat-group {
+    display: flex; gap: 14px; align-items: center;
+    padding-left: 18px; border-left: 1px solid var(--border);
+  }
+  .stat-group:first-child { padding-left: 0; border-left: none; }
+  .stat-group-label {
+    font-size: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px;
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    align-self: stretch; padding: 2px 0;
+  }
+  .stat-item { display: flex; flex-direction: column; align-items: flex-end; min-width: 38px; }
+  .stat-value { font-size: 16px; font-weight: 700; color: var(--accent); font-family: var(--display); line-height: 1; }
+  .stat-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-top: 3px; }
+
+  .stat-item.t-escalate    .stat-value { color: var(--red); }
+  .stat-item.t-investigate .stat-value { color: var(--accent); }
+  .stat-item.t-monitor     .stat-value { color: var(--yellow); }
+  .stat-item.t-close       .stat-value { color: var(--green); }
 
   /* ─── Load bar ─── */
   .load-bar {
@@ -106,6 +128,7 @@
     padding: 6px 14px; cursor: pointer; border-radius: 3px;
     transition: all .2s; text-transform: uppercase; letter-spacing: .5px;
   }
+  .tab-btn:hover { color: var(--text); }
   .tab-btn.active { background: rgba(0,229,255,.1); border-color: var(--accent); color: var(--accent); }
 
   /* ─── Layout ─── */
@@ -213,17 +236,46 @@
   .act-investigate { background: rgba(0,229,255,.1);  color: var(--accent); }
   .act-escalate    { background: rgba(248,81,73,.1);  color: var(--red); }
   .act-split       { background: rgba(188,140,255,.1);color: var(--purple); }
+  .priority-pill {
+    font-size: 9px; padding: 2px 7px; border-radius: 10px; font-weight: 700;
+    background: var(--panel); border: 1px solid var(--border2);
+    color: var(--text); display: inline-flex; align-items: center; gap: 4px;
+  }
+  .priority-pill::before {
+    content: '★'; font-size: 9px; color: var(--yellow);
+  }
   .case-footer {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 10px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px;
   }
   .case-open-hint { font-size: 9px; color: var(--muted); opacity: 0; transition: opacity .2s; }
   .case-card:hover .case-open-hint { opacity: 1; }
+
+  /* ─── Feedback bar (FULL, scrollable, no truncation) ─── */
   .feedback-bar {
-    padding: 8px 14px; margin: 10px 16px 0;
-    background: rgba(248,81,73,.07); border: 1px solid rgba(248,81,73,.2);
-    border-radius: 3px; font-size: 10px; color: var(--red); line-height: 1.5;
+    margin: 12px 16px 0;
+    background: rgba(248,81,73,.06); border: 1px solid rgba(248,81,73,.25);
+    border-radius: 4px; overflow: hidden;
   }
+  .feedback-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 14px; font-size: 11px; color: var(--red); cursor: pointer;
+    user-select: none; gap: 8px;
+  }
+  .feedback-head strong { font-family: var(--display); font-size: 11px; font-weight: 800; }
+  .feedback-toggle { font-size: 9px; color: var(--muted); }
+  .feedback-body {
+    border-top: 1px solid rgba(248,81,73,.2);
+    padding: 10px 14px; font-family: var(--mono); font-size: 10px;
+    color: var(--text); line-height: 1.7; white-space: pre-wrap;
+    max-height: 360px; overflow-y: auto; word-break: break-word;
+  }
+  .feedback-bar.collapsed .feedback-body { display: none; }
+  .feedback-bar .feedback-line-block { font-size: 10px; }
+  .feedback-bar .feedback-line-block::before {
+    content: ''; display: inline-block;
+  }
+
   .unassigned-section {
     margin: 0 16px 16px; padding: 12px 14px;
     background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
@@ -234,6 +286,92 @@
     font-size: 9px; padding: 2px 7px; border-radius: 2px;
     color: var(--muted); font-family: var(--mono);
   }
+
+  /* ─── Triage view ─── */
+  .triage-view { padding: 16px 24px; overflow-y: auto; height: 100%; }
+  .triage-summary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .triage-stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 5px; padding: 14px 16px;
+    position: relative; overflow: hidden;
+  }
+  .triage-stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  }
+  .triage-stat-card.t-escalate::before    { background: var(--red); }
+  .triage-stat-card.t-investigate::before { background: var(--accent); }
+  .triage-stat-card.t-monitor::before     { background: var(--yellow); }
+  .triage-stat-card.t-close::before       { background: var(--green); }
+  .triage-stat-num {
+    font-family: var(--display); font-size: 28px; font-weight: 800; line-height: 1;
+  }
+  .triage-stat-card.t-escalate    .triage-stat-num { color: var(--red); }
+  .triage-stat-card.t-investigate .triage-stat-num { color: var(--accent); }
+  .triage-stat-card.t-monitor     .triage-stat-num { color: var(--yellow); }
+  .triage-stat-card.t-close       .triage-stat-num { color: var(--green); }
+  .triage-stat-label {
+    font-size: 10px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 1.5px; font-weight: 700; margin-top: 6px;
+    font-family: var(--display);
+  }
+
+  .triage-section { margin-bottom: 22px; }
+  .triage-section-head {
+    display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  }
+  .triage-section-title {
+    font-family: var(--display); font-size: 13px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .triage-section.t-escalate    .triage-section-title { color: var(--red); }
+  .triage-section.t-investigate .triage-section-title { color: var(--accent); }
+  .triage-section.t-monitor     .triage-section-title { color: var(--yellow); }
+  .triage-section.t-close       .triage-section-title { color: var(--green); }
+  .triage-section-count { font-size: 11px; color: var(--muted); }
+
+  .triage-row {
+    display: grid;
+    grid-template-columns: 64px 1fr 200px 80px;
+    gap: 14px; align-items: center;
+    padding: 10px 14px; margin-bottom: 5px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; cursor: pointer;
+    transition: border-color .15s, transform .12s, background .15s;
+  }
+  .triage-row:hover {
+    border-color: var(--accent); background: rgba(0,229,255,.04);
+    transform: translateX(2px);
+  }
+  .triage-prio {
+    font-family: var(--display); font-size: 18px; font-weight: 800;
+    text-align: center; color: var(--text);
+    background: var(--panel); border: 1px solid var(--border2);
+    border-radius: 3px; padding: 4px 0; line-height: 1;
+  }
+  .triage-prio-label { font-size: 7px; color: var(--muted); display: block; margin-top: 2px; letter-spacing: .8px; }
+  .triage-title {
+    font-family: var(--display); font-size: 12px; font-weight: 700;
+    color: #fff; line-height: 1.4; margin-bottom: 2px;
+  }
+  .triage-rationale {
+    font-size: 10px; color: var(--muted); line-height: 1.5;
+    overflow: hidden; text-overflow: ellipsis;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .triage-host { font-size: 10px; color: var(--accent); font-family: var(--mono); }
+  .triage-handler {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+  }
+  .handler-status {
+    font-size: 9px; padding: 2px 6px; border-radius: 2px;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .handler-status.ok   { background: rgba(57,211,83,.12);  color: var(--green); }
+  .handler-status.fail { background: rgba(248,81,73,.12);  color: var(--red); }
 
   /* ────────────────────────────────────────────────────────────────────────
      DRAWER
@@ -301,6 +439,37 @@
     border-radius: 3px; padding: 11px 13px;
     font-size: 11px; color: var(--text); line-height: 1.7;
   }
+  .triage-box {
+    background: var(--panel); border: 1px solid var(--border2);
+    border-radius: 4px; padding: 12px 14px;
+    display: grid; grid-template-columns: auto 1fr; gap: 12px 18px;
+    align-items: start;
+  }
+  .triage-prio-big {
+    font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1;
+    text-align: center; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border2);
+    border-radius: 4px; padding: 8px 14px; min-width: 70px;
+  }
+  .triage-info { display: flex; flex-direction: column; gap: 8px; }
+  .triage-info-line { font-size: 11px; color: var(--text); line-height: 1.6; }
+  .triage-info-line .il-label {
+    font-size: 9px; color: var(--muted); text-transform: uppercase;
+    letter-spacing: .8px; margin-right: 7px; font-family: var(--display); font-weight: 700;
+  }
+  .handler-detail {
+    grid-column: 1 / -1;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 3px; padding: 8px 12px;
+    font-size: 10px; color: var(--muted); line-height: 1.6;
+    margin-top: 4px;
+  }
+  .handler-detail-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .handler-detail-head .il-label { font-size: 8px; }
+
   .entity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .entity-group-label { font-size: 9px; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: .8px; }
   .entity-tag {
@@ -416,6 +585,7 @@
   .case-card      { animation: fadeUp .22s ease both; }
   .alert-full-row { animation: fadeUp .14s ease both; }
   .dalert-row     { animation: fadeUp .14s ease both; }
+  .triage-row     { animation: fadeUp .18s ease both; }
 
   #toast {
     position: fixed; bottom: 24px; right: 24px;
@@ -434,20 +604,40 @@
 <header>
   <div class="logo">
     <div class="logo-icon"></div>
-    SOC Case Builder
+    SOC Pipeline
   </div>
   <div class="header-stats">
-    <div class="stat-item">
-      <div class="stat-value" id="stat-hosts">—</div>
-      <div>Hosts</div>
+    <div class="stat-group">
+      <div class="stat-item">
+        <div class="stat-value" id="stat-hosts">—</div>
+        <div class="stat-label">Hosts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-cases">—</div>
+        <div class="stat-label">Cases</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="stat-alerts">—</div>
+        <div class="stat-label">Alerts</div>
+      </div>
     </div>
-    <div class="stat-item">
-      <div class="stat-value" id="stat-cases">—</div>
-      <div>Cases</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-value" id="stat-alerts">—</div>
-      <div>Alerts</div>
+    <div class="stat-group" id="triage-stats" style="display:none">
+      <div class="stat-item t-escalate">
+        <div class="stat-value" id="stat-escalate">0</div>
+        <div class="stat-label">Escalate</div>
+      </div>
+      <div class="stat-item t-investigate">
+        <div class="stat-value" id="stat-investigate">0</div>
+        <div class="stat-label">Investigate</div>
+      </div>
+      <div class="stat-item t-monitor">
+        <div class="stat-value" id="stat-monitor">0</div>
+        <div class="stat-label">Monitor</div>
+      </div>
+      <div class="stat-item t-close">
+        <div class="stat-value" id="stat-close">0</div>
+        <div class="stat-label">Close</div>
+      </div>
     </div>
   </div>
 </header>
@@ -464,11 +654,17 @@
     normalized_alerts.json
     <input type="file" accept=".json" onchange="loadAlerts(this)">
   </label>
+  <label class="file-btn" id="btn-triage">
+    <div class="dot"></div>
+    triage_results.json
+    <input type="file" accept=".json" onchange="loadTriage(this)">
+  </label>
   <div class="sep"></div>
   <span class="load-label">View</span>
   <div class="view-tabs">
-    <button class="tab-btn active" onclick="setView('cases')" id="tab-cases">Cases</button>
-    <button class="tab-btn" onclick="setView('alerts')" id="tab-alerts">All Alerts</button>
+    <button class="tab-btn active" onclick="setView('cases')"  id="tab-cases">Cases</button>
+    <button class="tab-btn"        onclick="setView('triage')" id="tab-triage">Triage</button>
+    <button class="tab-btn"        onclick="setView('alerts')" id="tab-alerts">All Alerts</button>
   </div>
 </div>
 
@@ -498,6 +694,20 @@
         <div class="empty-text">Load case_results.json<br>and select a host to see cases</div>
       </div>
       <div id="case-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TRIAGE VIEW ══ -->
+<div id="view-triage" class="col-view" style="height:calc(100vh - 110px)">
+  <div class="triage-view" id="triage-scroll-area">
+    <div class="empty-state" id="empty-triage">
+      <div class="empty-icon">⬡</div>
+      <div class="empty-text">Load triage_results.json<br>to see the priority queue and routing decisions</div>
+    </div>
+    <div id="triage-content" style="display:none">
+      <div class="triage-summary" id="triage-summary"></div>
+      <div id="triage-sections"></div>
     </div>
   </div>
 </div>
@@ -535,6 +745,8 @@
 let caseResults = [];
 let allAlerts   = [];
 let alertLookup = {};
+let triageData  = null;            // { decisions, handler_results, summary }
+let triageMap   = {};              // case_id → { decision, handler }
 let activeHost  = null;
 
 // ── Loaders ───────────────────────────────────────────────────────────────────
@@ -544,6 +756,7 @@ function loadCaseResults(input) {
     caseResults = data;
     document.getElementById('btn-cases').classList.add('loaded');
     renderHostList(); updateStats();
+    if (activeHost) selectHost(activeHost);
     toast(`Loaded ${caseResults.length} host result(s)`);
   });
 }
@@ -557,6 +770,25 @@ function loadAlerts(input) {
     document.getElementById('btn-alerts').classList.add('loaded');
     renderAlertsGrid(); updateStats();
     toast(`Loaded ${allAlerts.length} alert(s)`);
+  });
+}
+
+function loadTriage(input) {
+  const file = input.files[0]; if (!file) return;
+  readJSON(file, data => {
+    triageData = data;
+    triageMap = {};
+    const decisions = data.decisions || [];
+    const handlers  = data.handler_results || [];
+    const handlerByCase = {};
+    handlers.forEach(h => { handlerByCase[h.case_id] = h; });
+    decisions.forEach(d => {
+      triageMap[d.case_id] = { decision: d, handler: handlerByCase[d.case_id] || null };
+    });
+    document.getElementById('btn-triage').classList.add('loaded');
+    renderTriage(); renderHostList(); updateStats();
+    if (activeHost) selectHost(activeHost);
+    toast(`Loaded ${decisions.length} triage decision(s)`);
   });
 }
 
@@ -576,11 +808,29 @@ function updateStats() {
   document.getElementById('stat-cases').textContent = tc || '—';
   document.getElementById('stat-alerts').textContent = allAlerts.length || '—';
   document.getElementById('host-count').textContent = caseResults.length;
+
+  if (triageData) {
+    const sum = triageData.summary || computeTriageSummary(triageData);
+    document.getElementById('triage-stats').style.display = 'flex';
+    document.getElementById('stat-escalate').textContent     = sum.escalate    ?? 0;
+    document.getElementById('stat-investigate').textContent  = sum.investigate ?? 0;
+    document.getElementById('stat-monitor').textContent      = sum.monitor     ?? 0;
+    document.getElementById('stat-close').textContent        = sum.close       ?? 0;
+  }
+}
+
+function computeTriageSummary(data) {
+  const out = { total:0, escalate:0, investigate:0, monitor:0, close:0 };
+  (data.decisions||[]).forEach(d => {
+    out.total++;
+    if (out[d.action] !== undefined) out[d.action]++;
+  });
+  return out;
 }
 
 // ── Views ─────────────────────────────────────────────────────────────────────
 function setView(v) {
-  ['cases','alerts'].forEach(id => {
+  ['cases','triage','alerts'].forEach(id => {
     document.getElementById('view-'+id).classList.toggle('active', id===v);
     document.getElementById('tab-'+id).classList.toggle('active', id===v);
   });
@@ -599,6 +849,16 @@ function getMaxSev(cases) {
   return null;
 }
 
+function maxPriorityForHost(hostResult) {
+  const cases = hostResult.case_result?.cases || [];
+  let max = null;
+  cases.forEach(c => {
+    const t = triageMap[c.case_id];
+    if (t && (max === null || t.decision.priority_score > max)) max = t.decision.priority_score;
+  });
+  return max;
+}
+
 function renderHostList() {
   const list = document.getElementById('host-list');
   list.innerHTML = '';
@@ -607,6 +867,7 @@ function renderHostList() {
     const ua = r.case_result?.unassigned_ids || [];
     const aCount = cases.reduce((s,c) => s+(c.related_alert_ids?.length||0), 0) + ua.length;
     const ms = getMaxSev(cases);
+    const maxPrio = maxPriorityForHost(r);
     const div = document.createElement('div');
     div.className = 'host-item' + (activeHost===r.host ? ' active' : '');
     div.dataset.host = r.host;
@@ -617,6 +878,7 @@ function renderHostList() {
         <span class="badge badge-alerts">${aCount} alerts</span>
         <span class="badge ${r.validation_passed?'badge-pass':'badge-warn'}">${r.validation_passed?'PASS':'LIMIT'}</span>
         ${ms?`<span class="badge sev-${ms}">${ms.toUpperCase()}</span>`:''}
+        ${maxPrio!==null?`<span class="priority-pill">${maxPrio}</span>`:''}
       </div>`;
     div.onclick = () => selectHost(r.host);
     list.appendChild(div);
@@ -639,10 +901,19 @@ function selectHost(host) {
   const caseList = document.getElementById('case-list');
   caseList.innerHTML = '';
 
-  if (!result.validation_passed && result.last_checker_feedback) {
+  // Full feedback (no truncation), expandable
+  if (result.last_checker_feedback) {
     const fb = document.createElement('div');
     fb.className = 'feedback-bar';
-    fb.innerHTML = `<strong>⚠ Pending checker feedback:</strong><br>${esc(result.last_checker_feedback.substring(0,400))}${result.last_checker_feedback.length>400?'…':''}`;
+    const lines = result.last_checker_feedback.split('\n').length;
+    fb.innerHTML = `
+      <div class="feedback-head" onclick="this.parentElement.classList.toggle('collapsed')">
+        <span><strong>⚠ Checker feedback</strong>
+          <span style="color:var(--muted);margin-left:8px;font-size:10px">(${lines} line${lines===1?'':'s'})</span>
+        </span>
+        <span class="feedback-toggle">click to toggle</span>
+      </div>
+      <div class="feedback-body">${esc(result.last_checker_feedback)}</div>`;
     caseList.appendChild(fb);
   }
 
@@ -652,6 +923,15 @@ function selectHost(host) {
     const card = document.createElement('div');
     card.className = `case-card sev-${c.severity}`;
     card.style.animationDelay = (i*.045)+'s';
+
+    const t = triageMap[c.case_id];
+    const triageRow = t ? `
+      <div class="case-meta" style="border-top:1px dashed var(--border);padding-top:7px">
+        <span class="priority-pill">${t.decision.priority_score}</span>
+        <span class="action-pill act-${t.decision.action}">→ ${esc(t.decision.action)}</span>
+        ${t.handler ? `<span class="handler-status ${t.handler.success?'ok':'fail'}">${t.handler.success?'OK':'FAIL'}</span>` : ''}
+      </div>` : '';
+
     card.innerHTML = `
       <div class="case-card-top">
         <div class="case-title">${esc(c.title)}</div>
@@ -662,6 +942,7 @@ function selectHost(host) {
         <span class="type-pill">${esc(c.case_type?.replace(/_/g,' '))}</span>
         <span class="action-pill act-${c.recommended_action||'investigate'}">${esc(c.recommended_action)}</span>
       </div>
+      ${triageRow}
       <div class="case-footer">
         <span>${c.related_alert_ids?.length||0} alerts linked</span>
         <span class="case-open-hint">open details →</span>
@@ -681,21 +962,135 @@ function selectHost(host) {
   }
 }
 
+// ── Triage view ───────────────────────────────────────────────────────────────
+const ACTION_ORDER = ['escalate', 'investigate', 'monitor', 'close'];
+const ACTION_LABEL = {
+  escalate:    'Escalate',
+  investigate: 'Investigate',
+  monitor:     'Monitor',
+  close:       'Close',
+};
+
+function findCaseByCaseId(case_id) {
+  for (const r of caseResults) {
+    const c = (r.case_result?.cases || []).find(x => x.case_id === case_id);
+    if (c) return { hostResult: r, case: c };
+  }
+  return null;
+}
+
+function renderTriage() {
+  if (!triageData) return;
+  document.getElementById('empty-triage').style.display = 'none';
+  document.getElementById('triage-content').style.display = 'block';
+
+  const sum = triageData.summary || computeTriageSummary(triageData);
+  const summaryEl = document.getElementById('triage-summary');
+  summaryEl.innerHTML = ACTION_ORDER.map(a => `
+    <div class="triage-stat-card t-${a}">
+      <div class="triage-stat-num">${sum[a] ?? 0}</div>
+      <div class="triage-stat-label">${ACTION_LABEL[a]}</div>
+    </div>`).join('');
+
+  const decisions = (triageData.decisions || []).slice().sort((x,y) => y.priority_score - x.priority_score);
+  const byAction = {};
+  ACTION_ORDER.forEach(a => byAction[a] = []);
+  decisions.forEach(d => {
+    if (!byAction[d.action]) byAction[d.action] = [];
+    byAction[d.action].push(d);
+  });
+
+  const handlerByCase = {};
+  (triageData.handler_results || []).forEach(h => { handlerByCase[h.case_id] = h; });
+
+  const sectionsEl = document.getElementById('triage-sections');
+  sectionsEl.innerHTML = ACTION_ORDER.map(a => {
+    const items = byAction[a] || [];
+    if (!items.length) return '';
+    const rows = items.map((d, i) => {
+      const h = handlerByCase[d.case_id];
+      const linked = findCaseByCaseId(d.case_id);
+      const title = linked ? linked.case.title : d.case_id;
+      return `
+        <div class="triage-row" style="animation-delay:${i*.025}s"
+             onclick="${linked ? `openDrawerByCaseId('${escJS(d.case_id)}')` : ''}">
+          <div>
+            <div class="triage-prio">${d.priority_score}</div>
+            <span class="triage-prio-label">priority</span>
+          </div>
+          <div>
+            <div class="triage-title">${esc(title)}</div>
+            <div class="triage-rationale">${esc(d.rationale)}</div>
+          </div>
+          <div class="triage-host">${esc(d.host)}</div>
+          <div class="triage-handler">
+            <span class="action-pill act-${a}">${ACTION_LABEL[a]}</span>
+            ${h ? `<span class="handler-status ${h.success?'ok':'fail'}">${h.success?'OK':'FAIL'}</span>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+    return `
+      <div class="triage-section t-${a}">
+        <div class="triage-section-head">
+          <div class="triage-section-title">${ACTION_LABEL[a]}</div>
+          <div class="triage-section-count">${items.length} case${items.length===1?'':'s'}</div>
+        </div>
+        ${rows}
+      </div>`;
+  }).join('');
+}
+
+function openDrawerByCaseId(case_id) {
+  const found = findCaseByCaseId(case_id);
+  if (!found) { toast(`Case ${case_id} not found in case_results`, true); return; }
+  openDrawer(found.hostResult, found.case);
+}
+
 // ── Drawer ────────────────────────────────────────────────────────────────────
 const SEV_COL = { low:'var(--low)', medium:'var(--medium)', high:'var(--high)', critical:'var(--critical)' };
 
 function openDrawer(hostResult, c) {
   document.getElementById('drawer-stripe').style.background = SEV_COL[c.severity]||'var(--accent)';
   document.getElementById('drawer-title').textContent = c.title;
+  const t = triageMap[c.case_id];
   document.getElementById('drawer-meta').innerHTML = `
     <span class="sev-badge sev-${c.severity}">${c.severity}</span>
     <span class="action-pill act-${c.recommended_action||'investigate'}">${esc(c.recommended_action)}</span>
+    ${t ? `<span class="action-pill act-${t.decision.action}">→ ${esc(t.decision.action)}</span>` : ''}
+    ${t ? `<span class="priority-pill">${t.decision.priority_score}</span>` : ''}
     <span class="type-pill">${esc(c.case_type?.replace(/_/g,' '))}</span>
     <span class="drawer-id">${esc(c.case_id)}</span>`;
 
   const buildNotes = hostResult.case_result?.build_notes || [];
 
+  const triageSection = t ? `
+    <div class="d-section">
+      <div class="d-label">Triage Decision</div>
+      <div class="triage-box">
+        <div class="triage-prio-big">${t.decision.priority_score}</div>
+        <div class="triage-info">
+          <div class="triage-info-line">
+            <span class="il-label">Action</span>
+            <span class="action-pill act-${t.decision.action}">${ACTION_LABEL[t.decision.action] || t.decision.action}</span>
+          </div>
+          <div class="triage-info-line">
+            <span class="il-label">Rationale</span>
+            <span style="color:var(--muted)">${esc(t.decision.rationale)}</span>
+          </div>
+        </div>
+        ${t.handler ? `
+        <div class="handler-detail">
+          <div class="handler-detail-head">
+            <span class="il-label">Handler outcome</span>
+            <span class="handler-status ${t.handler.success?'ok':'fail'}">${t.handler.success?'OK':'FAIL'}</span>
+          </div>
+          ${esc(t.handler.detail)}
+        </div>` : ''}
+      </div>
+    </div>` : '';
+
   document.getElementById('drawer-body').innerHTML = `
+    ${triageSection}
 
     <div class="d-section">
       <div class="d-label">Summary</div>
