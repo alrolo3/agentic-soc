@@ -143,7 +143,10 @@ def run_host_reflection(state: dict) -> dict:
     try:
         for current_state in _per_host_reflection.stream(
             {"messages": [initial_message]},
-            config={"recursion_limit": 10},
+            # 6 supersteps = 3 reflection cycles (build→judge×3). After 3 attempts
+            # the model is unlikely to converge; recover the best draft instead of
+            # spending more tokens.
+            config={"recursion_limit": 6},
             stream_mode="values",  # devuelve el estado completo en cada paso, no solo el delta
         ):
             last_state = current_state

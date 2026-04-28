@@ -11,12 +11,11 @@ from langgraph.graph import StateGraph, MessagesState, START, END
 # ── LLM ───────────────────────────────────────────────────────────────────────
 
 _judge_llm = ChatOpenAI(
-    #model="gpt-5.4",  # ajusta al nombre exacto en `ollama list`
     temperature=0.0,
-    #reasoning_effort="high",
     model="MiniMax-M2_5",
     base_url="http://100.103.228.51:8004/v1",
-    #use_responses_api=True,
+    max_tokens=8000,
+    timeout=180,
 )
 
 

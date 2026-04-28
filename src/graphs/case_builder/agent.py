@@ -3,7 +3,7 @@ Assistant graph for the per-host SOC Case Builder pipeline.
 Replaces observation_main_graph.py — same pattern, different output type and prompt.
 """
 
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, MessagesState, START, END
 
@@ -11,14 +11,15 @@ from src.models.case import CaseBuildResult
 
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
-
+# max_tokens caps reasoning + structured output. The model is a thinking model
+# and previously ran 175k+ completion tokens before hitting LengthFinishReasonError.
+# 20k is enough for a CaseBuildResult JSON (~5k) plus reasoning headroom.
 _base_llm = ChatOpenAI(
-    #model="gpt-5.4",  # ajusta al nombre exacto en `ollama list`
     temperature=0.2,
-    #reasoning_effort="low",
     model="MiniMax-M2_5",
     base_url="http://100.103.228.51:8004/v1",
-    #use_responses_api=True,
+    max_tokens=20000,
+    timeout=180,
 )
 
 
@@ -84,12 +85,35 @@ OUTPUT RULES
 
 def case_builder_node(state: MessagesState) -> dict:
     """
-    Receives the full message history and calls the structured LLM.
-    On first iteration: [HumanMessage(host_alerts)]
-    On subsequent iterations: [..., AIMessage(draft), HumanMessage(checker_feedback)]
+    Receives the message history and calls the structured LLM.
+
+    To keep prompt size flat across reflection iterations, we only send:
+        [system, original_alerts, last_draft?, last_feedback?]
+    The full transcript stays in graph state for downstream extraction,
+    but is NOT replayed to the LLM.
     """
-    messages = [("system", SYSTEM_PROMPT)] + state["messages"]
-    result: CaseBuildResult = _structured_llm.invoke(messages)
+    history = state["messages"]
+    if not history:
+        raise RuntimeError("case_builder_node called with empty message history")
+
+    original_alerts_msg = history[0]
+
+    last_draft: AIMessage | None = None
+    last_feedback: HumanMessage | None = None
+    for msg in history[1:]:
+        if isinstance(msg, AIMessage):
+            last_draft = msg
+            last_feedback = None  # newer draft invalidates older feedback
+        elif isinstance(msg, HumanMessage):
+            last_feedback = msg
+
+    llm_messages: list = [("system", SYSTEM_PROMPT), original_alerts_msg]
+    if last_draft is not None:
+        llm_messages.append(last_draft)
+    if last_feedback is not None:
+        llm_messages.append(last_feedback)
+
+    result: CaseBuildResult = _structured_llm.invoke(llm_messages)
     result_json = result.model_dump_json(indent=2)
     return {"messages": [AIMessage(content=result_json)]}
 
