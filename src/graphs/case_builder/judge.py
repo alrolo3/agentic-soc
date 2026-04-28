@@ -12,7 +12,7 @@ from langgraph.graph import StateGraph, MessagesState, START, END
 
 _judge_llm = ChatOpenAI(
     temperature=0.0,
-    model="MiniMax-M2_5",
+    model="MiniMax-M2_7",
     base_url="http://100.103.228.51:8004/v1",
     max_tokens=8000,
     timeout=600,
